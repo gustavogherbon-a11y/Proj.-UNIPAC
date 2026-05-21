@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UNIPAC AI STUDIO - IDE Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f9f9fe",
+                        "on-primary-container": "#799dd6",
+                        "outline-variant": "#c3c6d1",
+                        "primary-container": "#003366",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "on-surface": "#1a1c1f",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "surface-container-low": "#f4f3f8",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001b3c",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary": "#505f76",
+                        "primary": "#001e40",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-fixed": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "outline": "#737780",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary-container": "#d8885c",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-dim": "#dad9de",
+                        "surface-container-high": "#e8e8ed",
+                        "surface-bright": "#f9f9fe",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#43474f",
+                        "secondary-fixed": "#d3e4fe",
+                        "background": "#f9f9fe",
+                        "tertiary-container": "#592300",
+                        "inverse-primary": "#a7c8ff",
+                        "on-background": "#1a1c1f",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "surface-variant": "#e2e2e7",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-tint": "#3a5f94",
+                        "on-tertiary-fixed-variant": "#723610",
+                        "surface-container-highest": "#e2e2e7",
+                        "tertiary": "#381300",
+                        "inverse-on-surface": "#f1f0f5"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xl": "48px",
+                        "xs": "8px",
+                        "margin": "40px",
+                        "md": "24px",
+                        "lg": "32px",
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-uppercase": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-block": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "title-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-uppercase": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "code-block": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Hide scrollbar for clean IDE look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-full overflow-hidden flex font-body-md text-body-md">
+<!-- SideNavBar (Shared Component) -->
+<aside class="bg-surface-container-lowest dark:bg-surface-container-low text-primary dark:text-primary-fixed-dim font-body-md text-body-md flex flex-col h-screen sticky top-0 w-64 border-r border-outline-variant dark:border-outline flex-shrink-0 z-40">
+<!-- Header -->
+<div class="p-md flex items-center gap-sm border-b border-outline-variant dark:border-outline">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed">psychology</span>
+</div>
+<div>
+<h1 class="font-title-sm text-title-sm font-bold text-primary dark:text-primary-fixed-dim uppercase tracking-wide">UNIPAC AI STUDIO</h1>
+<p class="font-label-uppercase text-label-uppercase text-on-surface-variant">Enterprise Tech Platform</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-md py-sm">
+<button class="w-full bg-primary text-on-primary font-title-sm text-title-sm py-xs px-sm rounded-lg flex items-center justify-center gap-xs hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Novo Projeto
+            </button>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 overflow-y-auto px-xs py-sm flex flex-col gap-base">
+<!-- Active Tab: Painel (Assuming general project view) -->
+<a class="flex items-center gap-sm px-sm py-xs bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-semibold rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Painel
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                Backlog
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                Agentes
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+                Deploy
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Configurações
+            </a>
+</nav>
+<!-- Footer Tabs -->
+<div class="p-xs border-t border-outline-variant dark:border-outline flex flex-col gap-base">
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">help</span>
+                Suporte
+            </a>
+<a class="flex items-center gap-sm px-sm py-xs text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">description</span>
+                Documentação
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-label-uppercase text-label-uppercase flex justify-between items-center px-margin py-xs w-full sticky top-0 z-50 border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none h-16 flex-shrink-0">
+<!-- Left: Brand / Title Area (Suppressed logo as per typical top nav when side nav is present, showing breadcrumb/context) -->
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed-dim uppercase tracking-tight">UNIPAC AI STUDIO</span>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<span class="font-title-sm text-title-sm text-on-surface-variant">Core Engine Service</span>
+</div>
+<!-- Center: Navigation Links -->
+<nav class="flex items-center gap-md absolute left-1/2 transform -translate-x-1/2 h-full">
+<!-- Active: Projetos -->
+<a class="flex items-center h-full text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim opacity-80 active:opacity-100 transition-opacity" href="#">Projetos</a>
+<a class="flex items-center h-full text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 active:opacity-100 transition-opacity" href="#">Backlog</a>
+<a class="flex items-center h-full text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors opacity-80 active:opacity-100 transition-opacity" href="#">Relatórios</a>
+</nav>
+<!-- Right: Actions -->
+<div class="flex items-center gap-sm">
+<!-- Search Icon (Left of actions) -->
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="bg-primary text-on-primary font-title-sm text-title-sm py-xs px-md rounded-full hover:bg-primary-container transition-colors shadow-sm ml-2">
+                    Executar Agent
+                </button>
+<div class="flex items-center gap-xs ml-sm border-l border-outline-variant pl-sm">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- IDE Workspace Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Panel: File Tree -->
+<section class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col flex-shrink-0">
+<div class="p-sm border-b border-outline-variant flex items-center justify-between bg-surface-container">
+<span class="font-label-uppercase text-label-uppercase text-on-surface-variant font-semibold tracking-wider">Explorer</span>
+<div class="flex gap-1">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">note_add</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">create_new_folder</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-xs font-body-sm text-body-sm text-on-surface-variant custom-scrollbar select-none">
+<!-- Project Root -->
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder</span>
+<span>core-engine-service</span>
+</div>
+<!-- src folder -->
+<div class="pl-4">
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder</span>
+<span>src</span>
+</div>
+<!-- src contents -->
+<div class="pl-6">
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-secondary">folder</span>
+<span>api</span>
+</div>
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-secondary">folder</span>
+<span>models</span>
+</div>
+<div class="flex items-center gap-xs p-1 bg-secondary-container text-on-secondary-container rounded cursor-pointer font-medium">
+<span class="material-symbols-outlined text-[18px] text-primary">code</span>
+<span>engine.py</span>
+</div>
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">code</span>
+<span>utils.py</span>
+</div>
+</div>
+</div>
+<!-- tests folder -->
+<div class="pl-4">
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder</span>
+<span>tests</span>
+</div>
+</div>
+<!-- root files -->
+<div class="pl-4">
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-outline">description</span>
+<span>.env.example</span>
+</div>
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">settings</span>
+<span>pyproject.toml</span>
+</div>
+<div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">article</span>
+<span>README.md</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Center Panel: Editor Context -->
+<section class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest relative">
+<!-- Editor Header: Tabs & Meta -->
+<div class="flex flex-col border-b border-outline-variant bg-surface-container-lowest">
+<!-- Top Row: File Path & Badges -->
+<div class="flex justify-between items-center px-sm py-2 border-b border-surface-variant bg-surface text-body-sm">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span>core-engine-service</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>src</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">code</span> engine.py</span>
+</div>
+<!-- Metrics & Badges -->
+<div class="flex items-center gap-sm">
+<!-- Line Counter -->
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface-container px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">format_list_numbered</span>
+<span class="font-code-block text-[12px]">342 linhas</span>
+</div>
+<!-- Complexity -->
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface-container px-2 py-1 rounded" title="Complexidade Ciclomática">
+<span class="material-symbols-outlined text-[16px]">timeline</span>
+<span class="font-code-block text-[12px]">O(n log n)</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Conformidade Unipac Badge -->
+<div class="flex items-center gap-1 text-primary-container bg-secondary-fixed px-2 py-1 rounded border border-primary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-uppercase text-label-uppercase font-bold">Conformidade Unipac</span>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Tabs -->
+<div class="flex px-sm pt-2 bg-surface-container-lowest overflow-x-auto no-scrollbar">
+<button class="px-md py-2 border-b-2 border-primary text-primary font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">code</span>
+                            Código
+                        </button>
+<button class="px-md py-2 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+                            Documentação
+                        </button>
+<button class="px-md py-2 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">science</span>
+                            Testes
+                            <span class="bg-surface-tint text-on-primary px-1.5 py-0.5 rounded text-[11px] font-bold ml-1">87%</span>
+</button>
+</div>
+</div>
+<!-- Code Editor Area -->
+<div class="flex-1 flex overflow-hidden bg-[#fafafa]"> <!-- Slight off-white for editor area to distinguish from pure white panels -->
+<!-- Line Numbers -->
+<div aria-hidden="true" class="w-12 bg-surface-container-low border-r border-outline-variant flex flex-col items-end py-4 pr-2 font-code-block text-code-block text-outline select-none overflow-y-auto no-scrollbar">
+<div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+<div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+<div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+</div>
+<!-- Code Content -->
+<div class="flex-1 p-4 overflow-auto font-code-block text-code-block text-on-surface whitespace-pre leading-relaxed">
+<span class="text-secondary font-medium">import</span> os
+<span class="text-secondary font-medium">import</span> logging
+<span class="text-secondary font-medium">from</span> typing <span class="text-secondary font-medium">import</span> List, Dict, Any, Optional
+
+<span class="text-secondary font-medium">from</span> models.nlp_model <span class="text-secondary font-medium">import</span> TransformerPipeline
+<span class="text-secondary font-medium">from</span> utils.metrics <span class="text-secondary font-medium">import</span> track_latency
+
+<span class="text-outline italic"># Configuração do logger corporativo UNIPAC</span>
+logger = logging.getLogger(__name__)
+
+<span class="text-primary font-bold">class</span> <span class="text-primary-container font-bold">InferenceEngine</span>:
+    <span class="text-tertiary-container">"""
+    Core engine para processamento de linguagem natural.
+    Mantém conformidade estrita com as diretrizes de segurança da Unipac.
+    """</span>
+<span class="text-primary font-bold">def</span> <span class="text-primary-container">__init__</span>(self, model_path: <span class="text-secondary">str</span>, device: <span class="text-secondary">str</span> = <span class="text-tertiary-container">"cpu"</span>):
+        self.device = device
+        self.model_path = model_path
+        self._is_ready = <span class="text-secondary font-medium">False</span>
+        self.pipeline = <span class="text-secondary font-medium">None</span>
+<span class="text-secondary font-medium">@track_latency</span>
+<span class="text-primary font-bold">def</span> <span class="text-primary-container">load_model</span>(self) -&gt; <span class="text-secondary">bool</span>:
+        <span class="text-primary font-bold">try</span>:
+            logger.info(<span class="text-tertiary-container">f"Carregando modelo base de {self.model_path}"</span>)
+            self.pipeline = TransformerPipeline(self.model_path, self.device)
+            self._is_ready = <span class="text-secondary font-medium">True</span>
+            logger.info(<span class="text-tertiary-container">"Modelo carregado e validado com sucesso."</span>)
+            <span class="text-primary font-bold">return</span> <span class="text-secondary font-medium">True</span>
+<span class="text-primary font-bold">except</span> Exception <span class="text-primary font-bold">as</span> e:
+            logger.error(<span class="text-tertiary-container">f"Falha crítica na inicialização do modelo: {str(e)}"</span>)
+            <span class="text-primary font-bold">raise</span> RuntimeError(<span class="text-tertiary-container">"Engine não pôde ser inicializada."</span>) <span class="text-primary font-bold">from</span> e</div>
+</div>
+<!-- Subtle Bottom Bar in Editor (Status) -->
+<div class="h-6 bg-surface-container text-on-surface-variant border-t border-outline-variant flex items-center justify-between px-xs font-code-block text-[11px]">
+<div class="flex items-center gap-md">
+<span>Python 3.11.4</span>
+<span>UTF-8</span>
+<span>LF</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px] text-surface-tint">check_circle</span>
+<span>All checks passed</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

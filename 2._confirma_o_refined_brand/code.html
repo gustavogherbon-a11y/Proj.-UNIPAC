@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Confirmação de Requisitos - UNIPAC AI STUDIO</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Tailwind CSS CDN with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#2db998", // Unipac Green
+              "primary-dark": "#1fa383",
+              "primary-container": "#79f9d4",
+              "on-primary-container": "#004335",
+              "secondary": "#333333", // Industrial Charcoal
+              "tertiary": "#4b4d4f", // Steel Gray
+              "surface": "#f8f9fa", // Canvas background
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a44",
+              "outline": "#6c7a74",
+              "outline-variant": "#bbcac3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "warning": "#e6a100",
+              "warning-container": "#fff4d6",
+              "on-warning-container": "#805b00"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "sm": "0.125rem",
+              "md": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "base": "4px",
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "40px",
+              "gutter": "24px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "display": ["Hanken Grotesk", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans h-screen overflow-hidden antialiased">
+    <div id="app" class="flex h-full w-full" v-cloak>
+        <!-- SideNavBar -->
+        <nav class="bg-secondary text-white flex flex-col h-full w-72 shrink-0 z-40">
+            <!-- Header/Logo -->
+            <div class="p-lg flex items-center justify-between border-b border-tertiary">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary fill" style="font-size: 32px;">rocket_launch</span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg leading-none tracking-wide text-white">UNIPAC</span>
+                        <span class="text-[10px] tracking-widest text-primary font-bold">AI STUDIO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Navigation Tabs -->
+            <div class="flex-1 overflow-y-auto py-md px-sm space-y-sm custom-scrollbar">
+                <span class="px-sm text-[10px] uppercase font-bold text-outline-variant/60 tracking-wider">Estúdio</span>
+                <a v-for="tab in tabs" :key="tab.name" href="#" @click.prevent="activeTab = tab.name"
+                   :class="['flex items-center gap-sm px-sm py-sm rounded-md transition-colors font-semibold text-sm', 
+                           activeTab === tab.name ? 'bg-primary text-secondary' : 'text-outline-variant hover:bg-tertiary hover:text-white']">
+                    <span class="material-symbols-outlined text-[20px]" :class="{'fill': activeTab === tab.name}">{{ tab.icon }}</span>
+                    <span>{{ tab.name }}</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-surface h-full">
+            <!-- TopNavBar -->
+            <header class="bg-surface-container-lowest border-b border-outline-variant/50 shadow-sm flex justify-between items-center px-margin-desktop py-md w-full shrink-0">
+                <div class="flex items-center gap-md">
+                    <h2 class="font-display font-bold text-lg text-secondary uppercase tracking-wide">Workspace de Co-Criação</h2>
+                    <span class="text-xs text-outline bg-surface-container px-sm py-1 rounded-full font-mono">
+                        PROJETO ATIVO: {{ currentProject.title || 'Novo Projeto' }}
+                    </span>
+                </div>
+                <div class="flex items-center gap-md ml-auto">
+                    <button @click="saveAndNext" class="flex items-center gap-xs px-md py-sm bg-primary hover:bg-primary-dark text-secondary rounded font-bold text-xs shadow transition-colors">
+                        <span class="material-symbols-outlined text-[16px] fill">play_arrow</span>
+                        Confirmar e Avançar
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stepper Wizard Header -->
+            <div class="bg-surface-container-lowest border-b border-outline-variant/30 py-sm px-margin-desktop w-full shrink-0 select-none">
+                <div class="flex justify-between items-center max-w-[1400px] mx-auto relative">
+                    <div class="absolute top-[18px] left-[5%] w-[90%] h-[3px] bg-surface-container-high z-0"></div>
+                    <div class="absolute top-[18px] left-[5%] h-[3px] bg-primary z-0 transition-all duration-500 w-[14.2%]"></div>
+
+                    <button v-for="step in steps" :key="step.number" @click="jumpToStep(step.number)"
+                            class="flex flex-col items-center gap-xs z-10 focus:outline-none group">
+                        <div :class="['w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 font-mono font-bold text-xs',
+                                     activeStep === step.number ? 'bg-secondary text-primary border-primary ring-4 ring-primary/20 scale-110' :
+                                     activeStep > step.number ? 'bg-primary text-secondary border-primary' : 'bg-surface-container-lowest text-tertiary border-outline-variant group-hover:border-tertiary']">
+                            <span class="material-symbols-outlined text-[16px] fill" v-if="activeStep > step.number">check</span>
+                            <span v-else>{{ step.number }}</span>
+                        </div>
+                        <span :class="['text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 hidden sm:inline-block',
+                                     activeStep === step.number ? 'text-secondary font-extrabold' :
+                                     activeStep > step.number ? 'text-primary-dark' : 'text-tertiary group-hover:text-secondary']">
+                            {{ step.label }}
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area (Scrollable Workspace) -->
+            <div class="flex-1 overflow-y-auto p-gutter md:p-xl flex justify-center items-start">
+                <div class="w-full max-w-[1400px] h-full flex flex-col justify-between">
+                    <div class="w-full space-y-lg">
+                        <header class="flex flex-col gap-xs border-b border-outline-variant/30 pb-md">
+                            <div class="flex items-center gap-sm text-tertiary font-bold text-[10px] uppercase tracking-wider">
+                                <span class="material-symbols-outlined text-[16px]">edit_note</span>
+                                <span>Configuração de Demanda</span>
+                                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                                <span class="text-primary font-extrabold">Etapa 2 de 8</span>
+                            </div>
+                            <h1 class="font-display font-bold text-2xl text-secondary">Confirmação de Requisitos</h1>
+                            <p class="text-xs text-tertiary max-w-3xl leading-relaxed">
+                                Revise os requisitos estruturados gerados pelo Agente Tradutor com base na solicitação original. Você pode ajustar cada seção individualmente para garantir que o escopo e as regras reflitam fielmente o desejado.
+                            </p>
+                        </header>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+                            <!-- Center Card: Requirements breakdown -->
+                            <div class="lg:col-span-8 space-y-lg">
+                                <div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-lg">
+                                    
+                                    <!-- Dynamic Resumo -->
+                                    <section class="flex flex-col gap-xs">
+                                        <header class="flex items-center justify-between text-secondary">
+                                            <div class="flex items-center gap-xs font-bold text-sm">
+                                                <span class="material-symbols-outlined text-primary fill" style="font-size: 18px;">description</span>
+                                                <h3>Resumo Interpretado da Solicitação</h3>
+                                            </div>
+                                            <button @click="toggleEdit('summary')" class="text-xs text-primary-dark font-bold hover:underline flex items-center gap-xs">
+                                                <span class="material-symbols-outlined text-[14px]">{{ isEditing.summary ? 'save' : 'edit' }}</span>
+                                                {{ isEditing.summary ? 'Salvar' : 'Editar' }}
+                                            </button>
+                                        </header>
+                                        <div v-if="!isEditing.summary" class="bg-surface-container-low p-md rounded border border-outline-variant/50 text-xs text-secondary leading-relaxed font-semibold">
+                                            {{ currentProject.summary }}
+                                        </div>
+                                        <textarea v-else v-model="currentProject.summary" class="w-full text-xs p-md rounded border-primary focus:ring-1 focus:ring-primary focus:outline-none text-secondary" rows="3"></textarea>
+                                    </section>
+
+                                    <hr class="border-outline-variant/30"/>
+
+                                    <!-- Escopo Identificado -->
+                                    <section class="flex flex-col gap-sm">
+                                        <header class="flex items-center justify-between text-secondary">
+                                            <div class="flex items-center gap-xs font-bold text-sm">
+                                                <span class="material-symbols-outlined text-primary fill" style="font-size: 18px;">checklist</span>
+                                                <h3>Escopo Técnico Identificado</h3>
+                                            </div>
+                                        </header>
+                                        <div class="space-y-sm">
+                                            <div v-for="(scopeItem, index) in currentProject.scope" :key="index" class="flex items-center gap-sm text-xs text-tertiary">
+                                                <span class="material-symbols-outlined text-primary fill" style="font-size: 18px;">check_circle</span>
+                                                <input type="text" v-model="currentProject.scope[index]" class="flex-grow border border-transparent bg-transparent py-1 px-sm text-xs rounded hover:bg-surface-container-low focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-secondary font-medium">
+                                                <button @click="removeItem('scope', index)" class="text-error hover:bg-error-container/30 p-1 rounded">
+                                                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                                                </button>
+                                            </div>
+                                            <button @click="addItem('scope')" class="mt-xs text-xs text-primary-dark font-bold hover:underline flex items-center gap-xs">
+                                                <span class="material-symbols-outlined text-[16px]">add</span> Adicionar item de escopo
+                                            </button>
+                                        </div>
+                                    </section>
+
+                                    <hr class="border-outline-variant/30"/>
+
+                                    <!-- Regras de Negócio Extraídas -->
+                                    <section class="flex flex-col gap-sm">
+                                        <header class="flex items-center justify-between text-secondary">
+                                            <div class="flex items-center gap-xs font-bold text-sm">
+                                                <span class="material-symbols-outlined text-primary fill" style="font-size: 18px;">rule</span>
+                                                <h3>Regras de Negócio Mapeadas</h3>
+                                            </div>
+                                        </header>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+                                            <div v-for="(rule, index) in currentProject.rules" :key="index" 
+                                                 class="bg-surface border border-outline-variant rounded p-sm flex flex-col gap-xs relative group">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-[9px] uppercase font-bold text-outline tracking-wider font-mono">RN-00{{ index + 1 }}</span>
+                                                    <button @click="removeItem('rules', index)" class="text-error hover:bg-error-container/30 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity absolute right-sm top-sm">
+                                                        <span class="material-symbols-outlined text-[14px]">delete</span>
+                                                    </button>
+                                                </div>
+                                                <textarea v-model="currentProject.rules[index]" class="w-full text-[11px] p-sm bg-transparent border border-transparent focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary rounded resize-none focus:outline-none text-secondary leading-normal" rows="2"></textarea>
+                                            </div>
+                                        </div>
+                                        <button @click="addItem('rules')" class="mt-xs text-xs text-primary-dark font-bold hover:underline flex items-center gap-xs">
+                                            <span class="material-symbols-outlined text-[16px]">add</span> Adicionar regra de negócio
+                                        </button>
+                                    </section>
+
+                                    <hr class="border-outline-variant/30"/>
+
+                                    <!-- Restrições Detectadas -->
+                                    <section class="flex flex-col gap-xs">
+                                        <header class="flex items-center gap-xs text-error font-bold text-sm">
+                                            <span class="material-symbols-outlined fill" style="font-size: 18px;">warning</span>
+                                            <h3>Restrições e Riscos Detectados</h3>
+                                        </header>
+                                        <div class="bg-error-container/20 border-l-4 border-error p-md rounded-r flex flex-col gap-sm">
+                                            <div v-for="(restriction, index) in currentProject.restrictions" :key="index" class="flex items-start justify-between gap-md">
+                                                <input type="text" v-model="currentProject.restrictions[index]" class="w-full border border-transparent bg-transparent py-base px-sm text-xs rounded hover:bg-white/40 focus:bg-white focus:border-error focus:ring-1 focus:ring-error text-secondary font-medium focus:outline-none">
+                                                <button @click="removeItem('restrictions', index)" class="text-error hover:bg-error-container/30 p-1 rounded shrink-0">
+                                                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                                                </button>
+                                            </div>
+                                            <button @click="addItem('restrictions')" class="text-xs text-error font-bold hover:underline flex items-center gap-xs self-start">
+                                                <span class="material-symbols-outlined text-[16px]">add</span> Adicionar restrição
+                                            </button>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- Action Footer -->
+                                <div class="pt-md flex flex-col-reverse sm:flex-row justify-end items-center gap-md border-t border-outline-variant/30">
+                                    <button @click="resetFlow" class="px-md py-sm rounded border border-tertiary text-tertiary font-bold hover:bg-surface-container hover:text-secondary transition-colors text-xs w-full sm:w-auto">
+                                        Descartar
+                                    </button>
+                                    <button @click="saveAndNext" class="px-lg py-sm rounded bg-primary text-secondary font-extrabold hover:bg-primary-dark transition-colors text-xs w-full sm:w-auto flex items-center justify-center gap-xs shadow">
+                                        Confirmar e avançar
+                                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Side Panel: Normativas -->
+                            <aside class="lg:col-span-4 space-y-gutter">
+                                <div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm">
+                                    <header class="flex items-center gap-xs text-secondary mb-md pb-xs border-b border-outline-variant/30">
+                                        <span class="material-symbols-outlined">policy</span>
+                                        <h3 class="font-display font-bold text-sm">Diretrizes Unipac Relacionadas</h3>
+                                    </header>
+                                    <div class="flex flex-col gap-sm">
+                                        <div v-for="norm in currentProject.norms" :key="norm.title" 
+                                           class="flex items-start gap-sm p-sm rounded border border-outline-variant/30 bg-surface">
+                                            <div class="bg-primary/20 text-primary-dark p-sm rounded shrink-0">
+                                                <span class="material-symbols-outlined text-[20px] fill">gavel</span>
+                                            </div>
+                                            <div class="flex flex-col gap-base min-w-0">
+                                                <span class="text-xs font-semibold text-secondary truncate">{{ norm.title }}</span>
+                                                <span class="text-[9px] font-bold text-outline uppercase tracking-wider">{{ norm.tag }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-xs pt-sm border-t border-outline-variant/30 flex items-center gap-xs text-tertiary">
+                                            <span class="material-symbols-outlined text-[14px]">info</span>
+                                            <p class="text-[10px] leading-tight">O não cumprimento das normativas de compliance bloqueia o pipeline automático de deploy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const activeStep = ref(2);
+                const activeTab = ref('Backlog');
+                const tabs = [
+                    { name: 'Painel', icon: 'dashboard' },
+                    { name: 'Backlog', icon: 'assignment' },
+                    { name: 'Agentes', icon: 'smart_toy' },
+                    { name: 'Deploy', icon: 'rocket_launch' },
+                    { name: 'Configurações', icon: 'settings' }
+                ];
+
+                const steps = [
+                    { number: 1, label: 'Entrada' },
+                    { number: 2, label: 'Confirmação' },
+                    { number: 3, label: 'Processamento' },
+                    { number: 4, label: 'Especificação' },
+                    { number: 5, label: 'Código & Docs' },
+                    { number: 6, label: 'Relatório QA' },
+                    { number: 7, label: 'Validação Humana' },
+                    { number: 8, label: 'Entrega' }
+                ];
+
+                // Load initial project from storage or default to payments if empty
+                const defaultProject = {
+                    title: 'Gateway de Pagamentos',
+                    summary: 'Integração de pagamento com múltiplos adquirentes e conciliação.',
+                    scope: ['Integração de APIs de adquirentes', 'Mecanismo de roteamento inteligente'],
+                    rules: ['Roteamento baseado em menor taxa', 'Conciliação diária programada'],
+                    restrictions: ['Sem armazenamento de PAN e CVV nos logs'],
+                    norms: [{ title: 'PCI-DSS v4.0 Compliance', tag: 'Segurança' }]
+                };
+
+                const currentProject = ref(JSON.parse(localStorage.getItem('unipac_ai_studio_project') || JSON.stringify(defaultProject)));
+
+                const isEditing = ref({
+                    summary: false
+                });
+
+                const toggleEdit = (field) => {
+                    isEditing.value[field] = !isEditing.value[field];
+                    if (!isEditing.value[field]) {
+                        // Automatically save when toggling off edit mode
+                        localStorage.setItem('unipac_ai_studio_project', JSON.stringify(currentProject.value));
+                    }
+                };
+
+                const addItem = (category) => {
+                    if (category === 'scope') {
+                        currentProject.value.scope.push('Novo item de escopo');
+                    } else if (category === 'rules') {
+                        currentProject.value.rules.push('Nova regra de negócio');
+                    } else if (category === 'restrictions') {
+                        currentProject.value.restrictions.push('Nova restrição técnica');
+                    }
+                };
+
+                const removeItem = (category, index) => {
+                    if (category === 'scope') {
+                        currentProject.value.scope.splice(index, 1);
+                    } else if (category === 'rules') {
+                        currentProject.value.rules.splice(index, 1);
+                    } else if (category === 'restrictions') {
+                        currentProject.value.restrictions.splice(index, 1);
+                    }
+                };
+
+                const resetFlow = () => {
+                    localStorage.removeItem('unipac_ai_studio_project');
+                    window.location.href = '../1._entrada_refined_brand/code.html';
+                };
+
+                const saveAndNext = () => {
+                    localStorage.setItem('unipac_ai_studio_project', JSON.stringify(currentProject.value));
+                    window.location.href = '../3._processamento_refined_brand/code.html';
+                };
+
+                const jumpToStep = (stepNumber) => {
+                    localStorage.setItem('unipac_ai_studio_project', JSON.stringify(currentProject.value));
+                    let url = '';
+                    switch (stepNumber) {
+                        case 1: url = '../1._entrada_refined_brand/code.html'; break;
+                        case 2: url = '../2._confirma_o_refined_brand/code.html'; break;
+                        case 3: url = '../3._processamento_refined_brand/code.html'; break;
+                        case 4: url = '../4._especifica_o_refined_brand/code.html'; break;
+                        case 5: url = '../5._c_digo_e_docs_refined_brand/code.html'; break;
+                        case 6: url = '../6._relat_rio_qa_refined_brand/code.html'; break;
+                        case 7:
+                            if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                                url = '../7._valida_o_humana_refined_brand_1/code.html';
+                            } else {
+                                url = '../7._valida_o_humana_refined_brand_2/code.html';
+                            }
+                            break;
+                        case 8: url = '../8._entrega_refined_brand/code.html'; break;
+                    }
+                    if (url) window.location.href = url;
+                };
+
+                return {
+                    activeStep, activeTab, tabs, steps,
+                    currentProject, isEditing, toggleEdit, addItem, removeItem, resetFlow, saveAndNext, jumpToStep
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

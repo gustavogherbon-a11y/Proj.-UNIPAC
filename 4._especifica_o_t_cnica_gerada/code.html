@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Especificação Técnica - UNIPAC AI STUDIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f9f9fe",
+                      "on-primary-container": "#799dd6",
+                      "outline-variant": "#c3c6d1",
+                      "primary-container": "#003366",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "tertiary-fixed": "#ffdbca",
+                      "on-primary-fixed-variant": "#1f477b",
+                      "on-surface": "#1a1c1f",
+                      "primary-fixed-dim": "#a7c8ff",
+                      "surface-container-low": "#f4f3f8",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#001b3c",
+                      "on-secondary-container": "#54647a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "secondary": "#505f76",
+                      "primary": "#001e40",
+                      "on-tertiary-fixed": "#341100",
+                      "on-secondary-fixed": "#0b1c30",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#d0e1fb",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "outline": "#737780",
+                      "inverse-surface": "#2f3034",
+                      "on-tertiary-container": "#d8885c",
+                      "primary-fixed": "#d5e3ff",
+                      "surface-dim": "#dad9de",
+                      "surface-container-high": "#e8e8ed",
+                      "surface-bright": "#f9f9fe",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#43474f",
+                      "secondary-fixed": "#d3e4fe",
+                      "background": "#f9f9fe",
+                      "tertiary-container": "#592300",
+                      "inverse-primary": "#a7c8ff",
+                      "on-background": "#1a1c1f",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#eeedf2",
+                      "surface-variant": "#e2e2e7",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "surface-tint": "#3a5f94",
+                      "on-tertiary-fixed-variant": "#723610",
+                      "surface-container-highest": "#e2e2e7",
+                      "tertiary": "#381300",
+                      "inverse-on-surface": "#f1f0f5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "48px",
+                      "xs": "8px",
+                      "margin": "40px",
+                      "md": "24px",
+                      "lg": "32px",
+                      "gutter": "24px",
+                      "sm": "16px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "title-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-uppercase": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "code-block": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-uppercase": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "code-block": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 docked left-0 w-64 bg-surface-container-lowest border-r border-outline-variant shrink-0 z-40">
+<div class="p-lg flex flex-col gap-sm">
+<div class="flex items-center gap-xs">
+<div aria-label="Unipac Logo" class="w-8 h-8 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center font-bold">U</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm font-bold text-primary">UNIPAC AI STUDIO</span>
+<span class="font-label-uppercase text-label-uppercase text-on-surface-variant text-[10px]">Enterprise Tech Platform</span>
+</div>
+</div>
+<button class="mt-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors font-title-sm text-[14px] py-xs px-sm rounded-DEFAULT flex items-center justify-center gap-xs w-full shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Novo Projeto
+            </button>
+</div>
+<nav class="flex-1 px-sm py-xs overflow-y-auto">
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Painel</span>
+</a>
+</li>
+<li>
+<a aria-current="page" class="flex items-center gap-md px-sm py-xs bg-secondary-container text-on-secondary-container font-semibold rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment" data-weight="fill" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-body-sm text-body-sm">Backlog</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-sm text-body-sm">Agentes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-body-sm text-body-sm">Deploy</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">Configurações</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="p-sm mt-auto border-t border-outline-variant">
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-body-sm text-body-sm">Suporte</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-sm py-xs text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="font-body-sm text-body-sm">Documentação</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-margin py-xs w-full sticky top-0 z-50 bg-surface border-b border-outline-variant shadow-sm h-16">
+<div class="flex items-center gap-lg">
+<!-- Search on Left implied -->
+<div class="relative hidden sm:block w-64 text-on-surface-variant">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 font-body-sm text-body-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Pesquisar..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-md h-full items-center">
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-primary transition-colors h-full flex items-center opacity-80 active:opacity-100 transition-opacity" href="#">Projetos</a>
+<a class="font-label-uppercase text-label-uppercase text-primary border-b-2 border-primary h-[calc(100%+8px)] flex items-center opacity-80 active:opacity-100 transition-opacity" href="#">Backlog</a>
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-primary transition-colors h-full flex items-center opacity-80 active:opacity-100 transition-opacity" href="#">Relatórios</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden sm:flex items-center gap-xs bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-on-secondary transition-colors px-4 py-1.5 rounded-DEFAULT font-title-sm text-[14px]">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    Executar Agent
+                </button>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<button class="p-1 hover:bg-surface-container-high rounded-full transition-colors opacity-80 active:opacity-100 transition-opacity"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-1 hover:bg-surface-container-high rounded-full transition-colors opacity-80 active:opacity-100 transition-opacity"><span class="material-symbols-outlined" data-icon="history">history</span></button>
+<button aria-label="User Profile" class="p-1 hover:bg-surface-container-high rounded-full transition-colors opacity-80 active:opacity-100 transition-opacity"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+</div>
+</div>
+</header>
+<!-- Canvas Body -->
+<main class="flex-1 p-gutter lg:p-margin flex flex-col gap-lg overflow-y-auto">
+<!-- Context Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md border-b border-outline-variant pb-md">
+<div>
+<div class="flex items-center gap-sm mb-2">
+<span class="px-2 py-0.5 rounded-sm bg-tertiary-fixed text-on-tertiary-fixed font-label-uppercase text-label-uppercase tracking-wider">REQ-4092</span>
+<span class="px-2 py-0.5 rounded-sm bg-surface-container-high text-on-surface font-label-uppercase text-label-uppercase">Status: Gerado por IA</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary">Especificação Técnica: Gateway de Pagamentos</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-3xl">Documento técnico estruturado a partir da análise de transcrições de reuniões e solicitações de produto utilizando o modelo LLM-Core v4.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-sm py-2 rounded-DEFAULT border border-outline font-title-sm text-title-sm text-on-surface hover:bg-surface-container-low transition-colors">
+                        Solicitar ajuste
+                    </button>
+<button class="px-sm py-2 rounded-DEFAULT bg-primary text-on-primary font-title-sm text-title-sm hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Aprovar especificação
+                    </button>
+</div>
+</div>
+<!-- Asymmetric Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Main Document Canvas (Col span 8) -->
+<div class="lg:col-span-8 flex flex-col gap-md">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+<!-- Section: Funcionais -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-sm mb-md pb-xs border-b border-surface-variant">
+<span class="material-symbols-outlined text-tertiary-container">function</span>
+                                Requisitos Funcionais
+                            </h2>
+<div class="flex flex-col gap-sm">
+<div class="p-sm bg-surface rounded-DEFAULT border border-surface-variant flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface">RF-01: Integração Multi-adquirente</span>
+<span class="px-2 py-0.5 rounded-sm bg-primary-fixed text-on-primary-fixed font-label-uppercase text-label-uppercase">Prioridade Alta</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">O sistema deve ser capaz de rotear transações de cartão de crédito para múltiplos adquirentes (Cielo, Rede, Stone) baseado em regras de negócio configuráveis (menor taxa, disponibilidade).</p>
+<div class="flex gap-xs mt-2">
+<span class="px-2 py-0.5 rounded-full border border-outline-variant text-on-surface-variant text-[12px] bg-surface-container-low font-code-block">API REST</span>
+<span class="px-2 py-0.5 rounded-full border border-outline-variant text-on-surface-variant text-[12px] bg-surface-container-low font-code-block">JSON</span>
+</div>
+</div>
+<div class="p-sm bg-surface rounded-DEFAULT border border-surface-variant flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface">RF-02: Conciliação Financeira Diária</span>
+<span class="px-2 py-0.5 rounded-sm bg-secondary-fixed text-on-secondary-fixed font-label-uppercase text-label-uppercase">Prioridade Média</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Módulo de conciliação automática que compara os relatórios de liquidação dos adquirentes com as transações registradas no banco de dados interno, sinalizando divergências.</p>
+<div class="flex gap-xs mt-2">
+<span class="px-2 py-0.5 rounded-sm bg-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-uppercase text-[10px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">gavel</span> Norma Unipac: FIN-092
+                                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Não-Funcionais -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-sm mb-md pb-xs border-b border-surface-variant">
+<span class="material-symbols-outlined text-tertiary-container">speed</span>
+                                Requisitos Não-Funcionais
+                            </h2>
+<ul class="list-none flex flex-col gap-md">
+<li class="flex gap-md items-start">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-[18px]">lock</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface">RNF-01: Segurança e Compliance (PCI-DSS)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Nenhum dado sensível de cartão (PAN, CVV) deve ser armazenado em banco de dados ou logs. Toda a comunicação deve ser via TLS 1.3.</p>
+<span class="inline-block mt-1 px-2 py-0.5 rounded-sm bg-error-container text-on-error-container font-label-uppercase text-[10px] font-bold">Crítico - Compliance Global</span>
+</div>
+</li>
+<li class="flex gap-md items-start">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-[18px]">timer</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface">RNF-02: Latência de Autorização</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">O tempo total de processamento interno da requisição de autorização (excluindo tempo de rede externa) não deve exceder <span class="font-code-block bg-surface-variant px-1 rounded-sm">200ms</span> no p95.</p>
+</div>
+</li>
+</ul>
+</section>
+<!-- Section: Dependências -->
+<section>
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-sm mb-md pb-xs border-b border-surface-variant">
+<span class="material-symbols-outlined text-tertiary-container">hub</span>
+                                Dependências &amp; Infraestrutura
+                            </h2>
+<div class="bg-surface-container-low rounded-lg p-sm font-code-block text-code-block text-on-surface-variant border border-outline-variant overflow-x-auto">
+<pre><code># Stack Tecnológico Definido
+Serviço Principal: Go 1.21 (alta concorrência)
+Banco de Dados: PostgreSQL 15 (ACID compliance)
+Mensageria: Apache Kafka (tópicos de conciliação)
+Cache: Redis Cluster (idempotência de transações)
+Deploy: Kubernetes via ArgoCD (Namespace: ns-payments)</code></pre>
+</div>
+</section>
+</article>
+</div>
+<!-- Side Panel: Original vs Translated (Col span 4) -->
+<aside class="lg:col-span-4 flex flex-col gap-md sticky top-24">
+<div class="bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col max-h-[calc(100vh-140px)]">
+<div class="bg-surface-container p-sm border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+                                Original vs. Traduzido
+                            </h3>
+<span class="px-2 py-0.5 rounded-sm bg-inverse-surface text-inverse-on-surface font-label-uppercase text-[10px]">Contexto Base</span>
+</div>
+<div class="flex-1 overflow-y-auto p-sm flex flex-col gap-md">
+<div>
+<h4 class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-2">Entrada Bruta (Transcrição/User Story)</h4>
+<div class="p-sm bg-surface-container-lowest border border-surface-variant rounded-DEFAULT font-body-sm text-body-sm text-on-surface-variant italic relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-outline-variant rounded-l-DEFAULT"></div>
+                                    "A gente precisa de um novo gateway porque depender só da Cielo tá dando muito problema de indisponibilidade nos picos da Black Friday. Quero poder mandar pra Stone também se a taxa tiver melhor ou se a Cielo cair. Tem que ser rápido, o cliente não pode ficar esperando a tela girar. E ó, pelo amor de Deus, o pessoal do financeiro tá reclamando que fechar o caixa tá um inferno, tem que ter um jeito de bater os valores automático todo dia. Não esquece daquela regra do PCI que a auditoria pegou ano passado."
+                                </div>
+</div>
+<div>
+<h4 class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-2">Mapeamento de Entidades (IA)</h4>
+<ul class="flex flex-col gap-xs font-body-sm text-body-sm">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]">arrow_right</span>
+<span class="text-on-surface truncate">"depender só da Cielo..." → <strong class="text-primary">RF-01 (Multi-adquirente)</strong></span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]">arrow_right</span>
+<span class="text-on-surface truncate">"bater os valores automático..." → <strong class="text-primary">RF-02 (Conciliação)</strong></span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]">arrow_right</span>
+<span class="text-on-surface truncate">"regra do PCI que a auditoria..." → <strong class="text-error">RNF-01 (Segurança)</strong></span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

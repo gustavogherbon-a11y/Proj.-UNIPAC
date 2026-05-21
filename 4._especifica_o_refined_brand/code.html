@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Especificação Técnica - UNIPAC AI STUDIO</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Tailwind CSS CDN with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#2db998", // Unipac Green
+              "primary-dark": "#1fa383",
+              "primary-container": "#79f9d4",
+              "on-primary-container": "#004335",
+              "secondary": "#333333", // Industrial Charcoal
+              "tertiary": "#4b4d4f", // Steel Gray
+              "surface": "#f8f9fa", // Canvas background
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a44",
+              "outline": "#6c7a74",
+              "outline-variant": "#bbcac3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "warning": "#e6a100",
+              "warning-container": "#fff4d6",
+              "on-warning-container": "#805b00"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "sm": "0.125rem",
+              "md": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "base": "4px",
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "40px",
+              "gutter": "24px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "display": ["Hanken Grotesk", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans h-screen overflow-hidden antialiased">
+    <div id="app" class="flex h-full w-full" v-cloak>
+        <!-- SideNavBar -->
+        <nav class="bg-secondary text-white flex flex-col h-full w-72 shrink-0 z-40">
+            <div class="p-lg flex items-center justify-between border-b border-tertiary">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary fill" style="font-size: 32px;">rocket_launch</span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg leading-none tracking-wide text-white">UNIPAC</span>
+                        <span class="text-[10px] tracking-widest text-primary font-bold">AI STUDIO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-md px-sm space-y-sm custom-scrollbar">
+                <span class="px-sm text-[10px] uppercase font-bold text-outline-variant/60 tracking-wider">Estúdio</span>
+                <a v-for="tab in tabs" :key="tab.name" href="#" @click.prevent="activeTab = tab.name"
+                   :class="['flex items-center gap-sm px-sm py-sm rounded-md transition-colors font-semibold text-sm', 
+                           activeTab === tab.name ? 'bg-primary text-secondary' : 'text-outline-variant hover:bg-tertiary hover:text-white']">
+                    <span class="material-symbols-outlined text-[20px]" :class="{'fill': activeTab === tab.name}">{{ tab.icon }}</span>
+                    <span>{{ tab.name }}</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-surface h-full">
+            <!-- TopNavBar -->
+            <header class="bg-surface-container-lowest border-b border-outline-variant/50 shadow-sm flex justify-between items-center px-margin-desktop py-md w-full shrink-0">
+                <div class="flex items-center gap-md">
+                    <h2 class="font-display font-bold text-lg text-secondary uppercase tracking-wide">Workspace de Co-Criação</h2>
+                    <span class="text-xs text-outline bg-surface-container px-sm py-1 rounded-full font-mono">
+                        PROJETO ATIVO: {{ currentProject.title || 'Novo Projeto' }}
+                    </span>
+                </div>
+                <div class="flex items-center gap-md ml-auto">
+                    <button @click="saveAndNext" class="flex items-center gap-xs px-md py-sm bg-primary hover:bg-primary-dark text-secondary rounded font-bold text-xs shadow transition-colors">
+                        Gerar Código e Docs
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stepper Wizard Header -->
+            <div class="bg-surface-container-lowest border-b border-outline-variant/30 py-sm px-margin-desktop w-full shrink-0 select-none">
+                <div class="flex justify-between items-center max-w-[1400px] mx-auto relative">
+                    <div class="absolute top-[18px] left-[5%] w-[90%] h-[3px] bg-surface-container-high z-0"></div>
+                    <div class="absolute top-[18px] left-[5%] h-[3px] bg-primary z-0 transition-all duration-500 w-[42.8%]"></div>
+
+                    <button v-for="step in steps" :key="step.number" @click="jumpToStep(step.number)"
+                            class="flex flex-col items-center gap-xs z-10 focus:outline-none group">
+                        <div :class="['w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 font-mono font-bold text-xs',
+                                     activeStep === step.number ? 'bg-secondary text-primary border-primary ring-4 ring-primary/20 scale-110' :
+                                     activeStep > step.number ? 'bg-primary text-secondary border-primary' : 'bg-surface-container-lowest text-tertiary border-outline-variant group-hover:border-tertiary']">
+                            <span class="material-symbols-outlined text-[16px] fill" v-if="activeStep > step.number">check</span>
+                            <span v-else>{{ step.number }}</span>
+                        </div>
+                        <span :class="['text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 hidden sm:inline-block',
+                                     activeStep === step.number ? 'text-secondary font-extrabold' :
+                                     activeStep > step.number ? 'text-primary-dark' : 'text-tertiary group-hover:text-secondary']">
+                            {{ step.label }}
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area (Scrollable Workspace) -->
+            <div class="flex-1 overflow-y-auto p-gutter md:p-xl flex justify-center items-start">
+                <div class="w-full max-w-[1400px] h-full flex flex-col justify-between">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+                        <!-- Left specification document -->
+                        <div class="lg:col-span-8 flex flex-col gap-md">
+                            <article class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-lg">
+                                <header class="flex items-center gap-sm pb-sm border-b border-outline-variant/30 text-secondary">
+                                    <span class="material-symbols-outlined fill text-primary" style="font-size: 28px;">article</span>
+                                    <div>
+                                        <h1 class="font-display text-xl font-bold">Documento de Especificação Técnica</h1>
+                                        <p class="text-xs text-tertiary">Mapeamento oficial de requisitos gerado e verificado pelos agentes.</p>
+                                    </div>
+                                </header>
+
+                                <!-- Resumo -->
+                                <section class="flex flex-col gap-xs text-secondary">
+                                    <h2 class="font-bold text-sm flex items-center gap-xs text-primary-dark">
+                                        <span class="material-symbols-outlined text-[18px]">description</span>
+                                        Resumo Executivo
+                                    </h2>
+                                    <p class="text-xs text-tertiary leading-relaxed bg-surface p-sm rounded border border-outline-variant/40">
+                                        {{ currentProject.summary }}
+                                    </p>
+                                </section>
+
+                                <!-- Requisitos Funcionais -->
+                                <section class="flex flex-col gap-sm text-secondary">
+                                    <h2 class="font-bold text-sm flex items-center gap-xs text-primary-dark">
+                                        <span class="material-symbols-outlined text-[18px]">checklist</span>
+                                        Requisitos Funcionais (Escopo)
+                                    </h2>
+                                    <div class="space-y-sm">
+                                        <div v-for="(item, index) in currentProject.scope" :key="index" class="p-sm bg-surface rounded border border-outline-variant/40 flex flex-col gap-base">
+                                            <div class="flex justify-between items-center">
+                                                <span class="font-bold text-xs text-secondary">RF-0{{ index + 1 }}: {{ item }}</span>
+                                                <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-primary/20 text-primary-dark uppercase">Alta Prioridade</span>
+                                            </div>
+                                            <p class="text-xs text-tertiary">Funcionalidade chave necessária para cumprir os critérios de aceitação do backlog do projeto.</p>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- Requisitos Não Funcionais / Regras -->
+                                <section class="flex flex-col gap-sm text-secondary">
+                                    <h2 class="font-bold text-sm flex items-center gap-xs text-primary-dark">
+                                        <span class="material-symbols-outlined text-[18px]">rule</span>
+                                        Regras de Negócio & Segurança
+                                    </h2>
+                                    <div class="space-y-sm">
+                                        <div v-for="(rule, index) in currentProject.rules" :key="index" class="flex gap-sm items-start bg-surface p-sm rounded border border-outline-variant/40">
+                                            <div class="w-6 h-6 rounded-full bg-secondary text-white flex items-center justify-center shrink-0 text-[10px] font-bold">RN</div>
+                                            <div>
+                                                <h4 class="font-bold text-xs text-secondary">RN-00{{ index + 1 }}</h4>
+                                                <p class="text-xs text-tertiary mt-base">{{ rule }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- Restrições -->
+                                <section class="flex flex-col gap-sm text-secondary" v-if="currentProject.restrictions && currentProject.restrictions.length">
+                                    <h2 class="font-bold text-sm flex items-center gap-xs text-error">
+                                        <span class="material-symbols-outlined fill text-error" style="font-size: 18px;">warning</span>
+                                        Restrições de Sistema & Segurança
+                                    </h2>
+                                    <div class="bg-error-container/20 border-l-4 border-error p-sm rounded-r space-y-xs">
+                                        <div v-for="(rest, index) in currentProject.restrictions" :key="index" class="text-xs text-secondary leading-relaxed font-semibold">
+                                            • {{ rest }}
+                                        </div>
+                                    </div>
+                                </section>
+                            </article>
+                        </div>
+
+                        <!-- Right panel: Comparison / Source -->
+                        <div class="lg:col-span-4 flex flex-col gap-md">
+                            <div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm">
+                                <h3 class="font-bold text-sm text-secondary border-b border-outline-variant/30 pb-xs mb-sm flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-primary fill">compare_arrows</span>
+                                    Transcrição de Entrada
+                                </h3>
+                                <p class="text-xs text-tertiary italic leading-relaxed bg-surface p-sm rounded border border-outline-variant/40">
+                                    "{{ rawTranscript }}"
+                                </p>
+                            </div>
+
+                            <div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm">
+                                <h3 class="font-bold text-sm text-secondary border-b border-outline-variant/30 pb-xs mb-sm">Infraestrutura Recomendada</h3>
+                                <div class="bg-secondary text-white rounded p-sm font-mono text-[10px] space-y-base leading-relaxed">
+                                    <div># Arquitetura Recomendada:</div>
+                                    <div>Tecnologia: Node.js / Go microservice</div>
+                                    <div>BD: PostgreSQL (transacional)</div>
+                                    <div>Mensageria: Apache Kafka</div>
+                                    <div>Ambiente: Kubernetes Unipac-Cluster</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+
+        createApp({
+            setup() {
+                const activeStep = ref(4);
+                const activeTab = ref('Backlog');
+                const tabs = [
+                    { name: 'Painel', icon: 'dashboard' },
+                    { name: 'Backlog', icon: 'assignment' },
+                    { name: 'Agentes', icon: 'smart_toy' },
+                    { name: 'Deploy', icon: 'rocket_launch' },
+                    { name: 'Configurações', icon: 'settings' }
+                ];
+
+                const steps = [
+                    { number: 1, label: 'Entrada' },
+                    { number: 2, label: 'Confirmação' },
+                    { number: 3, label: 'Processamento' },
+                    { number: 4, label: 'Especificação' },
+                    { number: 5, label: 'Código & Docs' },
+                    { number: 6, label: 'Relatório QA' },
+                    { number: 7, label: 'Validação Humana' },
+                    { number: 8, label: 'Entrega' }
+                ];
+
+                const currentProject = ref(JSON.parse(localStorage.getItem('unipac_ai_studio_project') || '{}'));
+
+                const rawTranscript = computed(() => {
+                    if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                        return 'O faturamento automático é vital para reconciliar as faturas com o Data Warehouse, garantindo que nenhum faturamento duplicado aconteça e alertando a diretoria em caso de desvios.';
+                    }
+                    return 'A gente precisa de um novo gateway porque depender só da Cielo tá dando muito problema de indisponibilidade nos picos da Black Friday. Quero poder mandar pra Stone também se a taxa tiver melhor ou se a Cielo cair. E tem que ter um jeito de bater os valores automático todo dia.';
+                });
+
+                const saveAndNext = () => {
+                    window.location.href = '../5._c_digo_e_docs_refined_brand/code.html';
+                };
+
+                const jumpToStep = (stepNumber) => {
+                    let url = '';
+                    switch (stepNumber) {
+                        case 1: url = '../1._entrada_refined_brand/code.html'; break;
+                        case 2: url = '../2._confirma_o_refined_brand/code.html'; break;
+                        case 3: url = '../3._processamento_refined_brand/code.html'; break;
+                        case 4: url = '../4._especifica_o_refined_brand/code.html'; break;
+                        case 5: url = '../5._c_digo_e_docs_refined_brand/code.html'; break;
+                        case 6: url = '../6._relat_rio_qa_refined_brand/code.html'; break;
+                        case 7:
+                            if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                                url = '../7._valida_o_humana_refined_brand_1/code.html';
+                            } else {
+                                url = '../7._valida_o_humana_refined_brand_2/code.html';
+                            }
+                            break;
+                        case 8: url = '../8._entrega_refined_brand/code.html'; break;
+                    }
+                    if (url) window.location.href = url;
+                };
+
+                return {
+                    activeStep, activeTab, tabs, steps,
+                    currentProject, rawTranscript, saveAndNext, jumpToStep
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

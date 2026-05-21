@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./style.css",
+    "watch:css": "tailwindcss -i ./input.css -o ./style.css --watch",
+    "serve": "live-server --port=8080 --entry-file=code.html",
+    "dev": "concurrently \"npm run watch:css\" \"npm run serve\""
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "concurrently": "^8.2.2",
+    "live-server": "^1.2.2",
+    "tailwindcss": "^3.4.1"
+  }
+}

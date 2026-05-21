@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>UNIPAC AI STUDIO - Entrada</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Tailwind CSS CDN with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#2db998", // Unipac Green
+              "primary-dark": "#1fa383",
+              "primary-container": "#79f9d4",
+              "on-primary-container": "#004335",
+              "secondary": "#333333", // Industrial Charcoal
+              "tertiary": "#4b4d4f", // Steel Gray
+              "surface": "#f8f9fa", // Canvas background
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a44",
+              "outline": "#6c7a74",
+              "outline-variant": "#bbcac3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "warning": "#e6a100",
+              "warning-container": "#fff4d6",
+              "on-warning-container": "#805b00"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "sm": "0.125rem",
+              "md": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "base": "4px",
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "40px",
+              "gutter": "24px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "display": ["Hanken Grotesk", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans h-screen overflow-hidden antialiased">
+    <div id="app" class="flex h-full w-full" v-cloak>
+        <!-- SideNavBar -->
+        <nav class="bg-secondary text-white flex flex-col h-full w-72 shrink-0 z-40">
+            <!-- Header/Logo -->
+            <div class="p-lg flex items-center justify-between border-b border-tertiary">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary fill" style="font-size: 32px;">rocket_launch</span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg leading-none tracking-wide text-white">UNIPAC</span>
+                        <span class="text-[10px] tracking-widest text-primary font-bold">AI STUDIO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Navigation Tabs -->
+            <div class="flex-1 overflow-y-auto py-md px-sm space-y-sm custom-scrollbar">
+                <div class="px-xs mb-md">
+                    <button @click="resetFlow" class="w-full bg-primary hover:bg-primary-dark text-secondary font-bold py-sm px-md rounded-md flex items-center justify-center gap-xs transition-colors">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+                        Novo Projeto
+                    </button>
+                </div>
+                
+                <span class="px-sm text-[10px] uppercase font-bold text-outline-variant/60 tracking-wider">Estúdio</span>
+                <a v-for="tab in tabs" :key="tab.name" href="#" @click.prevent="activeTab = tab.name"
+                   :class="['flex items-center gap-sm px-sm py-sm rounded-md transition-colors font-semibold text-sm', 
+                           activeTab === tab.name ? 'bg-primary text-secondary' : 'text-outline-variant hover:bg-tertiary hover:text-white']">
+                    <span class="material-symbols-outlined text-[20px]" :class="{'fill': activeTab === tab.name}">{{ tab.icon }}</span>
+                    <span>{{ tab.name }}</span>
+                </a>
+
+                <div class="pt-md">
+                    <span class="px-sm text-[10px] uppercase font-bold text-outline-variant/60 tracking-wider">Projetos em Backlog</span>
+                </div>
+                <!-- Sidebar Projects List -->
+                <div class="space-y-xs">
+                    <button v-for="proj in backlogPresets" :key="proj.title" @click="usePreset(proj)" 
+                            :class="['w-full text-left p-sm rounded-md border transition-all text-xs flex flex-col gap-xs',
+                                    currentProject.title === proj.title ? 'bg-tertiary border-primary' : 'bg-transparent border-transparent hover:bg-tertiary/50']">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-white truncate max-w-[80%]">{{ proj.title }}</span>
+                            <span class="material-symbols-outlined text-[14px] text-primary" v-if="currentProject.title === proj.title">check_circle</span>
+                        </div>
+                        <p class="text-outline-variant/80 truncate text-[11px]">{{ proj.description }}</p>
+                        <div class="flex gap-xs mt-base">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase bg-tertiary text-primary-container">
+                                Draft
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Footer Navigation -->
+            <div class="p-md border-t border-tertiary space-y-xs text-xs text-outline-variant">
+                <a class="flex items-center gap-sm px-sm py-sm hover:text-white hover:bg-tertiary transition-all rounded-md" href="#">
+                    <span class="material-symbols-outlined text-[18px]">help</span>
+                    <span>Suporte Técnico</span>
+                </a>
+                <a class="flex items-center gap-sm px-sm py-sm hover:text-white hover:bg-tertiary transition-all rounded-md" href="#">
+                    <span class="material-symbols-outlined text-[18px]">description</span>
+                    <span>Documentação Unipac</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-surface h-full">
+            <!-- TopNavBar -->
+            <header class="bg-surface-container-lowest border-b border-outline-variant/50 shadow-sm flex justify-between items-center px-margin-desktop py-md w-full shrink-0">
+                <div class="flex items-center gap-md">
+                    <h2 class="font-display font-bold text-lg text-secondary uppercase tracking-wide">Workspace de Co-Criação</h2>
+                    <span class="text-xs text-outline bg-surface-container px-sm py-1 rounded-full font-mono">
+                        PROJETO ATIVO: {{ currentProject.title || 'Novo Projeto' }}
+                    </span>
+                </div>
+                <div class="flex items-center gap-md ml-auto">
+                    <button v-if="currentProject.title" @click="saveAndNext" class="flex items-center gap-xs px-md py-sm bg-primary hover:bg-primary-dark text-secondary rounded font-bold text-xs shadow transition-colors">
+                        <span class="material-symbols-outlined text-[16px] fill">play_arrow</span>
+                        Gerar com IA
+                    </button>
+                    <div class="flex items-center gap-sm border-l border-outline-variant pl-md">
+                        <button class="p-sm text-tertiary hover:text-primary transition-colors rounded-full hover:bg-surface-container-low relative">
+                            <span class="material-symbols-outlined text-[20px]">notifications</span>
+                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+                        </button>
+                        <div class="flex items-center gap-sm pl-sm">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-secondary font-bold text-xs border border-primary-dark">
+                                Dev
+                            </div>
+                            <div class="hidden xl:flex flex-col text-left">
+                                <span class="text-xs font-bold text-secondary leading-none">Gustavo N.</span>
+                                <span class="text-[9px] text-tertiary leading-tight">Desenvolvedor Unipac</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stepper Wizard Header -->
+            <div class="bg-surface-container-lowest border-b border-outline-variant/30 py-sm px-margin-desktop w-full shrink-0 select-none">
+                <div class="flex justify-between items-center max-w-[1400px] mx-auto relative">
+                    <div class="absolute top-[18px] left-[5%] w-[90%] h-[3px] bg-surface-container-high z-0"></div>
+                    <div class="absolute top-[18px] left-[5%] h-[3px] bg-primary z-0 transition-all duration-500 w-[0%]"></div>
+
+                    <button v-for="step in steps" :key="step.number" @click="jumpToStep(step.number)"
+                            class="flex flex-col items-center gap-xs z-10 focus:outline-none group">
+                        <div :class="['w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 font-mono font-bold text-xs',
+                                     activeStep === step.number ? 'bg-secondary text-primary border-primary ring-4 ring-primary/20 scale-110' :
+                                     'bg-surface-container-lowest text-tertiary border-outline-variant group-hover:border-tertiary']">
+                            <span>{{ step.number }}</span>
+                        </div>
+                        <span :class="['text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 hidden sm:inline-block',
+                                     activeStep === step.number ? 'text-secondary font-extrabold' : 'text-tertiary group-hover:text-secondary']">
+                            {{ step.label }}
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area (Scrollable Workspace) -->
+            <div class="flex-1 overflow-y-auto p-gutter md:p-xl flex justify-center items-start">
+                <div class="w-full max-w-[1400px] h-full flex flex-col justify-between">
+                    <div class="flex flex-col lg:flex-row gap-gutter h-full w-full">
+                        <!-- Left chat column -->
+                        <div class="flex-grow bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col justify-between h-[600px] shadow-sm">
+                            <div class="flex items-center gap-sm pb-md border-b border-outline-variant/30">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/55">
+                                    <span class="material-symbols-outlined text-primary-dark fill">smart_toy</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="font-display font-bold text-secondary text-sm">Orquestrador Inteligente</h3>
+                                    <span class="text-[10px] text-primary-dark flex items-center gap-xs font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block animate-pulse"></span>
+                                        Agentes Online & Prontos
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Chat Messages Area -->
+                            <div ref="chatContainer" class="flex-grow overflow-y-auto py-md space-y-md pr-xs scroll-smooth">
+                                <!-- Welcome Message -->
+                                <div class="flex justify-start">
+                                    <div class="max-w-[85%] bg-surface-container-low border border-outline-variant/40 rounded-xl rounded-tl-sm p-md text-xs leading-relaxed text-secondary animate-fade-in-up">
+                                        <div class="flex items-center gap-xs mb-sm text-[10px] text-tertiary font-bold uppercase tracking-wider">
+                                            <span class="material-symbols-outlined text-[14px]">info</span>
+                                            UNIPAC AI STUDIO
+                                        </div>
+                                        <p class="font-display font-bold text-sm mb-xs text-secondary">Bem-vindo à plataforma de co-criação da Unipac!</p>
+                                        <p class="mb-sm text-tertiary">Eu sou o seu Orquestrador de IA. Posso traduzir regras de negócio complexas, gerar código limpo com testes e documentar em poucos minutos.</p>
+                                        <p class="font-semibold text-secondary">Como posso acelerar seu desenvolvimento hoje? Você pode:</p>
+                                        <ul class="list-disc list-inside mt-xs space-y-base text-tertiary pl-xs">
+                                            <li>Digitar um prompt livre no campo abaixo.</li>
+                                            <li>Selecionar um dos **Projetos em Backlog** no menu lateral esquerdo.</li>
+                                            <li>Clicar em uma das sugestões rápidas abaixo.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Chat Messages -->
+                                <div v-for="(msg, index) in chatMessages" :key="index"
+                                     :class="['flex', msg.role === 'user' ? 'justify-end' : 'justify-start']">
+                                    <div :class="['max-w-[85%] rounded-xl p-md text-xs leading-relaxed shadow-sm border flex flex-col gap-sm', 
+                                                msg.role === 'user' ? 'bg-secondary text-white border-secondary rounded-tr-sm' : 'bg-surface-container-low text-secondary border-outline-variant/40 rounded-tl-sm']">
+                                        <div class="flex items-center gap-xs text-[9px] uppercase tracking-wider font-bold"
+                                             :class="msg.role === 'user' ? 'text-primary' : 'text-tertiary'">
+                                            <span class="material-symbols-outlined text-[12px]">{{ msg.role === 'user' ? 'person' : 'smart_toy' }}</span>
+                                            <span>{{ msg.role === 'user' ? 'Você' : 'Orquestrador Unipac' }}</span>
+                                        </div>
+                                        <p class="whitespace-pre-line">{{ msg.text }}</p>
+                                        
+                                        <!-- Inline Action Card when AI responds -->
+                                        <div v-if="msg.actionCard" class="mt-sm bg-white p-sm rounded border border-outline-variant flex items-center justify-between text-secondary gap-md shadow-sm animate-pulse">
+                                            <div class="flex items-center gap-sm">
+                                                <span class="material-symbols-outlined text-primary fill">check_circle</span>
+                                                <div class="flex flex-col">
+                                                    <span class="font-bold text-[11px]">{{ msg.actionCard.title }}</span>
+                                                    <span class="text-[9px] text-tertiary">Análise preliminar concluída com sucesso!</span>
+                                                </div>
+                                            </div>
+                                            <button @click="saveAndNext" class="bg-primary hover:bg-primary-dark text-secondary text-[10px] font-bold py-1 px-3 rounded shadow transition-colors shrink-0">
+                                                Avançar para Confirmação
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div v-if="isTyping" class="flex justify-start">
+                                    <div class="bg-surface-container-low border border-outline-variant/30 text-secondary rounded-xl rounded-tl-sm p-sm flex items-center gap-xs">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"></div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style="animation-delay: 0.1s"></div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style="animation-delay: 0.2s"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Suggestions & Input Area -->
+                            <div class="pt-sm border-t border-outline-variant/30">
+                                <!-- Quick Suggestions -->
+                                <div class="flex flex-wrap gap-xs mb-md" v-if="chatMessages.length === 0">
+                                    <button v-for="suggestion in suggestions" :key="suggestion.text" @click="useSuggestion(suggestion)" 
+                                            class="bg-white border border-outline-variant hover:border-primary text-secondary hover:text-primary-dark px-sm py-xs rounded-md text-xs transition-colors flex items-center gap-xs shadow-xs">
+                                        <span class="material-symbols-outlined text-[14px]">{{ suggestion.icon }}</span>
+                                        {{ suggestion.text }}
+                                    </button>
+                                </div>
+
+                                <!-- Textarea Input -->
+                                <div class="relative bg-white rounded-md border border-outline-variant/80 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10 transition-all p-xs">
+                                    <textarea v-model="inputText" @keydown.enter.prevent="sendChatMessage" 
+                                              class="w-full bg-transparent border-none rounded p-sm text-xs text-secondary placeholder-tertiary/70 resize-none focus:ring-0 focus:outline-none" 
+                                              placeholder="Descreva a funcionalidade em linguagem natural ou cole a regra de negócio..." rows="3"></textarea>
+                                    <div class="flex items-center justify-between border-t border-outline-variant/20 pt-sm mt-xs px-sm">
+                                        <span class="text-[10px] text-tertiary/60 font-mono">Pressione Enter para enviar</span>
+                                        <div class="flex items-center gap-sm">
+                                            <button @click="sendChatMessage" :disabled="!inputText.trim() || isTyping" 
+                                                    class="bg-primary hover:bg-primary-dark text-secondary disabled:opacity-40 disabled:cursor-not-allowed px-md py-sm rounded font-bold text-xs flex items-center gap-xs transition-colors shadow">
+                                                <span>Enviar</span>
+                                                <span class="material-symbols-outlined text-[14px] fill">send</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Info Sidebar -->
+                        <div class="w-full lg:w-80 shrink-0 space-y-gutter">
+                            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+                                <h3 class="font-display font-bold text-secondary text-sm mb-sm border-b border-outline-variant/30 pb-xs flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-primary fill">policy</span>
+                                    Instruções de Uso
+                                </h3>
+                                <p class="text-xs text-tertiary leading-relaxed mb-sm">
+                                    Este estúdio é integrado com os repositórios oficiais da Unipac. Ao submeter a demanda, ela passará automaticamente por agentes que traduzem os requisitos para diretrizes técnicas, criam o código no padrão de arquitetura e realizam a validação automatizada de QA.
+                                </p>
+                                <div class="bg-warning-container/20 border-l-4 border-warning p-sm rounded text-xs text-secondary font-semibold">
+                                    ⚠️ Validação Humana Obrigatória
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, nextTick } = Vue;
+
+        createApp({
+            setup() {
+                const activeStep = ref(1);
+                const activeTab = ref('Painel');
+                const tabs = [
+                    { name: 'Painel', icon: 'dashboard' },
+                    { name: 'Backlog', icon: 'assignment' },
+                    { name: 'Agentes', icon: 'smart_toy' },
+                    { name: 'Deploy', icon: 'rocket_launch' },
+                    { name: 'Configurações', icon: 'settings' }
+                ];
+
+                const steps = [
+                    { number: 1, label: 'Entrada' },
+                    { number: 2, label: 'Confirmação' },
+                    { number: 3, label: 'Processamento' },
+                    { number: 4, label: 'Especificação' },
+                    { number: 5, label: 'Código & Docs' },
+                    { number: 6, label: 'Relatório QA' },
+                    { number: 7, label: 'Validação Humana' },
+                    { number: 8, label: 'Entrega' }
+                ];
+
+                const currentProject = ref({});
+                const inputText = ref('');
+                const isTyping = ref(false);
+                const chatMessages = ref([]);
+                const chatContainer = ref(null);
+
+                const suggestions = [
+                    { icon: 'payments', text: 'Desenvolver integração com Gateway de Pagamentos Cielo/Stone' },
+                    { icon: 'receipt_long', text: 'Módulo de Faturamento Automático com Data Warehouse' }
+                ];
+
+                // Presets corresponding to the suggestions
+                const presets = {
+                    'payments': {
+                        title: 'Gateway de Pagamentos',
+                        description: 'Integração de pagamento com múltiplos adquirentes e conciliação.',
+                        summary: 'O usuário solicita a integração multi-adquirente (Cielo, Rede, Stone) para o roteamento inteligente de transações financeiras, com suporte para conciliação bancária diária automatizada de fechamento de caixa, e estrita conformidade com as regras de PCI-DSS para não armazenar dados sensíveis de cartões nos logs de processamento.',
+                        scope: [
+                            'Integração de APIs de adquirentes (Cielo, Rede, Stone)',
+                            'Mecanismo de roteamento baseado em taxas e disponibilidade',
+                            'Painel de conciliação financeira automatizada',
+                            'Criptografia ponta a ponta e tokenização de cartões'
+                        ],
+                        rules: [
+                            'Roteamento inteligente de transações (escolher menor taxa ativa)',
+                            'Conciliação diária programada às 23:59',
+                            'Criptografia de dados sensíveis na camada de trânsito TLS 1.3',
+                            'Processamento paralelo com retentativas automáticas e limite de 3 tentativas'
+                        ],
+                        restrictions: [
+                            'Sem armazenamento de PAN e CVV nos bancos de dados locais',
+                            'Latência interna máxima de 200ms no percentil p95',
+                            'Disponibilidade de 99.99% com redundância ativa'
+                        ],
+                        norms: [
+                            { title: 'PCI-DSS v4.0 Compliance', tag: 'Segurança' },
+                            { title: 'Resolução BACEN 3.954', tag: 'Financeiro' }
+                        ],
+                        codeFiles: {
+                            code: `// gateway.js - Unipac Payments Orchestrator\nconst axios = require('axios');\nconst crypto = require('crypto');\n\nclass PaymentGateway {\n    constructor(adapters) {\n        this.adapters = adapters; // Cielo, Stone, Rede\n    }\n\n    async routeTransaction(payload) {\n        // RN-001: Roteamento inteligente baseado em custos e saúde do adquirente\n        const bestAdapter = this.getBestActiveAdapter();\n        \n        // RNF-01: Não armazenar ou logar PAN e CVV em texto puro\n        const cleanPayload = this.sanitizePayload(payload);\n        console.log(\`[INFO] Processando transação via \${bestAdapter.name}\`);\n        \n        try {\n            return await bestAdapter.process(cleanPayload);\n        } catch (error) {\n            console.error(\`[ERROR] Falha no adquirente principal: \${error.message}\`);\n            return this.failover(cleanPayload);\n        }\n    }\n\n    sanitizePayload(payload) {\n        const sanitized = { ...payload };\n        if (sanitized.card) {\n            sanitized.card.number = 'XXXX-XXXX-XXXX-' + sanitized.card.number.slice(-4);\n            delete sanitized.card.cvv;\n        }\n        return sanitized;\n    }\n}`,
+                            readme: `# Módulo de Pagamentos Unipac\n\nIntegração resiliente multi-adquirente com failover automático e conformidade PCI-DSS.\n\n## Arquitetura\nServiço escrito em Node.js com padrão Adapter para abstração de adquirentes externos.\n\n## Configurações\nAs credenciais são injetadas em tempo de execução via Vault.`,
+                            tests: `const assert = require('assert');\n\ndescribe('PaymentGateway Suite', () => {\n    it('should scrub credit card number and remove CVV from logs', () => {\n        const gateway = new PaymentGateway();\n        const raw = { card: { number: '1234567812345678', cvv: '123' } };\n        const clean = gateway.sanitizePayload(raw);\n        assert.equal(clean.card.number, 'XXXX-XXXX-XXXX-5678');\n        assert.equal(clean.card.cvv, undefined);\n    });\n});`
+                        },
+                        qaScore: 98,
+                        qaChecklist: [
+                            { text: 'Sem dados sensíveis de cartão nos logs (PCI)', checked: true },
+                            { text: 'Tratamento de timeout externo configurado', checked: true },
+                            { text: 'Conexões utilizam TLS 1.3 obrigatório', checked: true },
+                            { text: 'Retentativas utilizam backoff exponencial', checked: true }
+                        ]
+                    },
+                    'billing': {
+                        title: 'Faturamento Automático',
+                        description: 'Interface idempotente para sincronização com Data Warehouse.',
+                        summary: 'O usuário solicita o desenvolvimento de um módulo de faturamento automatizado integrado ao Data Warehouse corporativo para reconciliação diária de faturas de clientes corporativos e identificação proativa de anomalias tributárias.',
+                        scope: [
+                            'Consolidação de faturamento diário',
+                            'Integração direta com o Data Warehouse Unipac',
+                            'Geração de relatórios de conciliação automática',
+                            'Detector de anomalias com alertas via Slack/Email'
+                        ],
+                        rules: [
+                            'Execução agendada às 04:00 AM diariamente',
+                            'Alertar se anomalia no faturamento for superior a 2%',
+                            'Interface estritamente idempotente baseada em Hash UUID da transação'
+                        ],
+                        restrictions: [
+                            'Máximo 500ms de latência nas consultas ao DW',
+                            'Conformidade com a LGPD para dados de faturamento e masking de CPF/CNPJ',
+                            'Processamento paralelo com fila de mensagens Kafka'
+                        ],
+                        norms: [
+                            { title: 'LGPD Art. 7 - Consentimento e Finalidade', tag: 'Privacidade' },
+                            { title: 'Norma de Auditoria Unipac AUD-02', tag: 'Auditoria' }
+                        ],
+                        codeFiles: {
+                            code: `// billing.js - Unipac Auto Billing\nconst kafka = require('kafka-node');\nconst db = require('./database');\n\nasync function processBillingQueue() {\n    // RN-003: Idempotência via checagem de UUID de transação\n    const consumer = new kafka.Consumer();\n    consumer.on('message', async (message) => {\n        const transaction = JSON.parse(message.value);\n        const isDuplicate = await db.checkDuplicate(transaction.uuid);\n        if (isDuplicate) {\n            console.log(\`[WARN] Transação duplicada detectada: \${transaction.uuid}. Pulando.\`);\n            return;\n        }\n        await db.saveBilling(transaction);\n    });\n}`,
+                            readme: `# Billing Processing\n\nOrquestrador de faturamento idempotente via Kafka.\n\n## LGPD Compliance\nOs CPFs/CNPJs são mascarados antes de serem exportados para relatórios de auditoria.`,
+                            tests: `const assert = require('assert');\n\ndescribe('Billing Suite', () => {\n    it('should prevent duplicate billing for same UUID', async () => {\n        // test idempotency logic\n    });\n});`
+                        },
+                        qaScore: 94,
+                        qaChecklist: [
+                            { text: 'Chaves de idempotência validadas no banco de dados', checked: true },
+                            { text: 'Mascaramento de dados pessoais (CPF/CNPJ) ativo', checked: true },
+                            { text: 'Alerta de anomalia disparado no Slack e e-mail', checked: true }
+                        ]
+                    }
+                };
+
+                const backlogPresets = [
+                    presets.payments,
+                    presets.billing
+                ];
+
+                const usePreset = (proj) => {
+                    currentProject.value = proj;
+                    chatMessages.value.push({
+                        role: 'user',
+                        text: `Gostaria de iniciar o projeto: "${proj.title}"`
+                    });
+                    
+                    isTyping.value = true;
+                    setTimeout(() => {
+                        isTyping.value = false;
+                        chatMessages.value.push({
+                            role: 'assistant',
+                            text: `Perfeito! Analisei a documentação base para "${proj.title}". As regras de negócio e requisitos técnicos parecem claros e compatíveis com as normas da Unipac.`,
+                            actionCard: { title: proj.title }
+                        });
+                        nextTick(() => scrollToBottom());
+                    }, 1000);
+                };
+
+                const useSuggestion = (suggestion) => {
+                    inputText.value = suggestion.text;
+                    sendChatMessage();
+                };
+
+                const sendChatMessage = () => {
+                    if (!inputText.value.trim() || isTyping.value) return;
+                    const text = inputText.value;
+                    chatMessages.value.push({ role: 'user', text });
+                    inputText.value = '';
+                    
+                    nextTick(() => scrollToBottom());
+                    isTyping.value = true;
+
+                    setTimeout(() => {
+                        isTyping.value = false;
+                        // Match suggestion keywords or default to payments
+                        let matchPreset = presets.payments;
+                        if (text.toLowerCase().includes('faturamento') || text.toLowerCase().includes('billing')) {
+                            matchPreset = presets.billing;
+                        }
+                        
+                        currentProject.value = matchPreset;
+                        
+                        chatMessages.value.push({
+                            role: 'assistant',
+                            text: `Entendi perfeitamente sua demanda. Identifiquei o escopo técnico geral e estruturei a especificação inicial para o projeto "${matchPreset.title}".`,
+                            actionCard: { title: matchPreset.title }
+                        });
+                        nextTick(() => scrollToBottom());
+                    }, 1200);
+                };
+
+                const scrollToBottom = () => {
+                    if (chatContainer.value) {
+                        chatContainer.value.scrollTop = chatContainer.value.scrollHeight;
+                    }
+                };
+
+                const resetFlow = () => {
+                    currentProject.value = {};
+                    chatMessages.value = [];
+                    localStorage.removeItem('unipac_ai_studio_project');
+                };
+
+                const saveAndNext = () => {
+                    localStorage.setItem('unipac_ai_studio_project', JSON.stringify(currentProject.value));
+                    window.location.href = '../2._confirma_o_refined_brand/code.html';
+                };
+
+                const jumpToStep = (stepNumber) => {
+                    if (!currentProject.value.title) {
+                        alert('Por favor, selecione ou crie um projeto primeiro.');
+                        return;
+                    }
+                    localStorage.setItem('unipac_ai_studio_project', JSON.stringify(currentProject.value));
+                    
+                    let url = '';
+                    switch (stepNumber) {
+                        case 1: url = '../1._entrada_refined_brand/code.html'; break;
+                        case 2: url = '../2._confirma_o_refined_brand/code.html'; break;
+                        case 3: url = '../3._processamento_refined_brand/code.html'; break;
+                        case 4: url = '../4._especifica_o_refined_brand/code.html'; break;
+                        case 5: url = '../5._c_digo_e_docs_refined_brand/code.html'; break;
+                        case 6: url = '../6._relat_rio_qa_refined_brand/code.html'; break;
+                        case 7:
+                            if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                                url = '../7._valida_o_humana_refined_brand_1/code.html';
+                            } else {
+                                url = '../7._valida_o_humana_refined_brand_2/code.html';
+                            }
+                            break;
+                        case 8: url = '../8._entrega_refined_brand/code.html'; break;
+                    }
+                    if (url) window.location.href = url;
+                };
+
+                // Load initial project from storage if exists
+                const stored = localStorage.getItem('unipac_ai_studio_project');
+                if (stored) {
+                    currentProject.value = JSON.parse(stored);
+                    chatMessages.value.push({
+                        role: 'assistant',
+                        text: `Projeto carregado do workspace ativo: "${currentProject.value.title}". Deseja prosseguir de onde parou?`,
+                        actionCard: { title: currentProject.value.title }
+                    });
+                }
+
+                return {
+                    activeStep, activeTab, tabs, steps,
+                    currentProject, inputText, isTyping, chatMessages, chatContainer, suggestions, backlogPresets,
+                    usePreset, useSuggestion, sendChatMessage, resetFlow, saveAndNext, jumpToStep
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

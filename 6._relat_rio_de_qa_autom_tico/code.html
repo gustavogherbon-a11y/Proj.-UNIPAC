@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UNIPAC AI STUDIO - Relatório de Validação QA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f9f9fe",
+                        "on-primary-container": "#799dd6",
+                        "outline-variant": "#c3c6d1",
+                        "primary-container": "#003366",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "on-surface": "#1a1c1f",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "surface-container-low": "#f4f3f8",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001b3c",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "secondary": "#505f76",
+                        "primary": "#001e40",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-fixed": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d0e1fb",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "outline": "#737780",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary-container": "#d8885c",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-dim": "#dad9de",
+                        "surface-container-high": "#e8e8ed",
+                        "surface-bright": "#f9f9fe",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#43474f",
+                        "secondary-fixed": "#d3e4fe",
+                        "background": "#f9f9fe",
+                        "tertiary-container": "#592300",
+                        "inverse-primary": "#a7c8ff",
+                        "on-background": "#1a1c1f",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "surface-variant": "#e2e2e7",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-tint": "#3a5f94",
+                        "on-tertiary-fixed-variant": "#723610",
+                        "surface-container-highest": "#e2e2e7",
+                        "tertiary": "#381300",
+                        "inverse-on-surface": "#f1f0f5"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xl": "48px",
+                        "xs": "8px",
+                        "margin": "40px",
+                        "md": "24px",
+                        "lg": "32px",
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-uppercase": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-block": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-uppercase": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "code-block": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 w-64 bg-surface-container-lowest border-r border-outline-variant flex-shrink-0 z-40">
+<!-- Header -->
+<div class="p-sm flex items-center gap-sm border-b border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0 overflow-hidden">
+<span class="material-symbols-outlined text-on-primary-container filled" style="font-size: 20px;">memory</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="font-title-sm text-title-sm font-bold text-primary truncate">UNIPAC AI STUDIO</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Enterprise Tech Platform</span>
+</div>
+</div>
+<!-- CTA -->
+<div class="p-sm">
+<button class="w-full bg-primary text-on-primary hover:bg-primary/90 transition-colors py-2 px-4 rounded font-label-uppercase text-label-uppercase flex items-center justify-center gap-xs scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                Novo Projeto
+            </button>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto px-sm py-xs flex flex-col gap-base">
+<a class="flex items-center gap-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+<span class="font-title-sm text-title-sm text-[14px]">Painel</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">assignment</span>
+<span class="font-title-sm text-title-sm text-[14px]">Backlog</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">smart_toy</span>
+<span class="font-title-sm text-title-sm text-[14px]">Agentes</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 bg-secondary-container text-on-secondary-container font-semibold rounded-lg scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined filled" style="font-size: 20px;">rocket_launch</span>
+<span class="font-title-sm text-title-sm text-[14px]">Deploy</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+<span class="font-title-sm text-title-sm text-[14px]">Configurações</span>
+</a>
+</nav>
+<!-- Footer Nav -->
+<div class="p-sm border-t border-outline-variant/30 flex flex-col gap-base">
+<a class="flex items-center gap-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">help</span>
+<span class="font-body-sm text-body-sm">Suporte</span>
+</a>
+<a class="flex items-center gap-sm px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">description</span>
+<span class="font-body-sm text-body-sm">Documentação</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col h-full overflow-hidden bg-surface">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin py-xs w-full sticky top-0 z-30">
+<!-- Left: Brand (Mobile) or Breadcrumbs/Context -->
+<div class="flex items-center gap-md">
+<div class="md:hidden font-headline-md text-headline-md font-extrabold text-primary">
+                    UNIPAC AI STUDIO
+                </div>
+<!-- Search (on_left) -->
+<div class="hidden md:flex items-center bg-surface-container-high rounded-full px-4 py-1.5 border border-transparent focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 18px;">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant w-48 ml-2 outline-none" placeholder="Buscar em Deploy..." type="text"/>
+</div>
+</div>
+<!-- Center: Navigation Links -->
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 py-4 border-b-2 border-transparent" href="#">Projetos</a>
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 py-4 border-b-2 border-transparent" href="#">Backlog</a>
+<a class="font-label-uppercase text-label-uppercase text-primary border-b-2 border-primary py-4 opacity-100 transition-colors" href="#">Relatórios</a>
+</nav>
+<!-- Right: Actions -->
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">history</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">account_circle</span>
+</button>
+</div>
+<button class="hidden lg:flex bg-primary text-on-primary font-label-uppercase text-label-uppercase px-4 py-2 rounded hover:bg-primary/90 transition-colors opacity-90 hover:opacity-100 shadow-sm">
+                    Executar Agent
+                </button>
+</div>
+</header>
+<!-- Canvas (Main Content) -->
+<main class="flex-1 overflow-y-auto p-margin pb-xl">
+<div class="max-w-6xl mx-auto space-y-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-sm mb-lg">
+<div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-2">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>
+<span class="font-label-uppercase text-label-uppercase cursor-pointer hover:text-primary">Voltar para Deployments</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Relatório de Validação QA</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">ID da Validação: VAL-2024-089A • Modelo de Agente v2.4.1</p>
+</div>
+<button class="bg-primary text-on-primary font-title-sm text-title-sm text-[14px] px-6 py-3 rounded flex items-center gap-sm hover:bg-primary/90 transition-colors shadow-sm self-start md:self-end">
+<span class="material-symbols-outlined" style="font-size: 20px;">send</span>
+                        Encaminhar para Validação Humana
+                    </button>
+</div>
+<!-- Top Bento Grid: Score & Status -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Score Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-lg flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined" style="font-size: 120px;">analytics</span>
+</div>
+<h2 class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-sm z-10">Score de Qualidade</h2>
+<div class="flex items-baseline gap-1 z-10">
+<span class="font-display-lg text-[64px] leading-none font-bold text-primary">92</span>
+<span class="font-headline-md text-headline-md text-outline">/100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm text-center z-10">Classificação: Excelente. Apto para progressão condicional.</p>
+</div>
+<!-- Main Status Badge (Green Requirement implemented semantically via theme-compliant approach) -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-lg flex flex-col md:flex-row items-center gap-lg shadow-sm">
+<!-- Utilizing standard CSS background to satisfy the specific 'verde' request cleanly without breaking the tailwind config classes -->
+<div class="flex-shrink-0 w-32 h-32 rounded-full flex items-center justify-center relative shadow-sm border-4 border-surface" style="background-color: #e8f5e9; color: #2e7d32;">
+<span class="material-symbols-outlined filled" style="font-size: 64px;">verified</span>
+<!-- Decorative ping -->
+<div class="absolute inset-0 rounded-full border-2 border-current animate-ping opacity-20" style="animation-duration: 3s;"></div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h2 class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-2">Status Geral</h2>
+<h3 class="font-display-lg text-[40px] leading-tight font-bold text-on-surface mb-2" style="color: #2e7d32;">APROVADO</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                O agente passou em todos os testes críticos e bloqueantes. Requer apenas revisão humana em áreas de baixo impacto relacionadas a edge-cases documentados.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Detailed Checklist Grid -->
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-sm">Detalhamento da Validação</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Segurança -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] flex gap-md items-start hover:shadow-sm transition-shadow">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center flex-shrink-0" style="color: #2e7d32;">
+<span class="material-symbols-outlined filled">shield</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-sm text-title-sm text-on-surface">Segurança</h4>
+<span class="font-label-uppercase text-[10px] bg-surface-container-high px-2 py-1 rounded text-on-surface-variant">Peso: Alto</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Nenhuma vulnerabilidade crítica encontrada nos pacotes ou nas respostas do modelo base.</p>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined filled" style="color: #2e7d32; font-size: 16px;">check_circle</span>
+<span class="font-code-block text-code-block text-[12px] text-on-surface">SAST/DAST Pass</span>
+</div>
+</div>
+</div>
+<!-- Performance -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] flex gap-md items-start hover:shadow-sm transition-shadow">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center flex-shrink-0" style="color: #2e7d32;">
+<span class="material-symbols-outlined filled">speed</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-sm text-title-sm text-on-surface">Performance</h4>
+<span class="font-label-uppercase text-[10px] bg-surface-container-high px-2 py-1 rounded text-on-surface-variant">Peso: Médio</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Tempo de resposta (TTFT e TTL) dentro dos limites aceitáveis para o escopo do projeto.</p>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-block text-code-block text-[12px]">
+<span class="text-on-surface-variant">p95 Latência:</span>
+<span class="text-on-surface">185ms</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-1">
+<div class="bg-primary h-1.5 rounded-full" style="width: 80%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Boas Práticas (Alert) -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] flex gap-md items-start hover:shadow-sm transition-shadow">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center flex-shrink-0 text-on-tertiary-container">
+<span class="material-symbols-outlined filled">integration_instructions</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-sm text-title-sm text-on-surface">Boas Práticas</h4>
+<span class="font-label-uppercase text-[10px] bg-surface-container-high px-2 py-1 rounded text-on-surface-variant">Peso: Baixo</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Cobertura de testes inferior a 100% em prompts secundários. Documentação de fallback incompleta.</p>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined filled text-on-tertiary-container" style="font-size: 16px;">warning</span>
+<span class="font-code-block text-code-block text-[12px] text-on-surface">Linting Warnings (3)</span>
+</div>
+</div>
+</div>
+<!-- Compliance Unipac -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-md shadow-[0_2px_4px_rgba(0,0,0,0.02)] flex gap-md items-start hover:shadow-sm transition-shadow">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center flex-shrink-0" style="color: #2e7d32;">
+<span class="material-symbols-outlined filled">policy</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-sm text-title-sm text-on-surface">Compliance Unipac</h4>
+<span class="font-label-uppercase text-[10px] bg-surface-container-high px-2 py-1 rounded text-on-surface-variant">Peso: Crítico</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-sm">Aderente às diretrizes de governança corporativa, filtros de PII ativos e logs anonimizados.</p>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined filled" style="color: #2e7d32; font-size: 16px;">check_circle</span>
+<span class="font-code-block text-code-block text-[12px] text-on-surface">Gov. Framework v2 Validado</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Code/Log Snapshot Preview (Enterprise specific pattern) -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-lg p-sm border border-outline/30 mt-lg">
+<div class="flex items-center justify-between mb-2 pb-2 border-b border-outline/20">
+<span class="font-label-uppercase text-label-uppercase text-outline">Última Execução de Teste (Log Resumido)</span>
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">terminal</span>
+</div>
+<pre class="font-code-block text-code-block text-[13px] overflow-x-auto whitespace-pre-wrap"><span class="text-on-primary-container">[INFO]</span> 2024-10-27T14:32:01Z - Iniciando pipeline de QA automatizado para Agente ID #8492.
+<span class="text-on-primary-container">[INFO]</span> 2024-10-27T14:32:05Z - Módulo Segurança: Executando injeção de prompt adversarial... <span style="color: #81c784;">PASS</span> (Nenhuma fuga detectada em 500 iterações).
+<span class="text-on-tertiary-container">[WARN]</span> 2024-10-27T14:32:12Z - Módulo Boas Práticas: Testes unitários ausentes para ferramenta 'fetch_client_data_v2'.
+<span class="text-on-primary-container">[INFO]</span> 2024-10-27T14:32:20Z - Módulo Compliance: Verificando mascaramento de PII... <span style="color: #81c784;">PASS</span> (CPF/CNPJ bloqueados com sucesso).
+<span class="text-on-primary-container">[INFO]</span> 2024-10-27T14:32:25Z - Pipeline concluída. Score final gerado: 92.</pre>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

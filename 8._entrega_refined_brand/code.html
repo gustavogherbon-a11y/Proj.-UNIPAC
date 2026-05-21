@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Deploy Realizado - UNIPAC AI STUDIO</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Tailwind CSS CDN with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#2db998", // Unipac Green
+              "primary-dark": "#1fa383",
+              "primary-container": "#79f9d4",
+              "on-primary-container": "#004335",
+              "secondary": "#333333", // Industrial Charcoal
+              "tertiary": "#4b4d4f", // Steel Gray
+              "surface": "#f8f9fa", // Canvas background
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a44",
+              "outline": "#6c7a74",
+              "outline-variant": "#bbcac3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "warning": "#e6a100",
+              "warning-container": "#fff4d6",
+              "on-warning-container": "#805b00"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "sm": "0.125rem",
+              "md": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "base": "4px",
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "40px",
+              "gutter": "24px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "display": ["Hanken Grotesk", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans min-h-screen p-gutter md:p-xl flex flex-col items-center justify-center antialiased">
+    <div id="app" class="w-full max-w-5xl flex flex-col gap-lg" v-cloak>
+        <!-- Top Toast/Banner -->
+        <div v-if="toastMessage" class="fixed top-4 right-4 bg-secondary text-white text-xs px-md py-sm rounded-lg shadow border border-tertiary z-50 flex items-center gap-xs">
+            <span class="material-symbols-outlined text-primary fill">info</span>
+            <span>{{ toastMessage }}</span>
+        </div>
+
+        <!-- Header -->
+        <header class="flex justify-center w-full shrink-0 select-none">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary fill" style="font-size: 32px;">rocket_launch</span>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold text-lg leading-none tracking-wide text-secondary">UNIPAC</span>
+                    <span class="text-[10px] tracking-widest text-primary font-bold">AI STUDIO</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter text-secondary">
+            <!-- Hero Success Card -->
+            <div class="col-span-1 md:col-span-12 flex flex-col items-center justify-center p-xl bg-white border border-outline-variant rounded-xl shadow-sm">
+                <span class="material-symbols-outlined text-primary mb-md fill" style="font-size: 80px;">check_circle</span>
+                <h1 class="font-display text-2xl font-extrabold text-secondary mb-xs">Deploy Realizado com Sucesso!</h1>
+                <p class="text-xs text-tertiary max-w-2xl text-center leading-relaxed">
+                    O pipeline para o projeto <strong class="text-secondary font-bold">"{{ currentProject.title }}"</strong> concluiu todos os estágios e foi promovido para o cluster produtivo da Unipac.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="col-span-1 md:col-span-7 bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+                <h2 class="font-bold text-sm text-secondary mb-lg flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-tertiary">history</span>
+                    Histórico de Entrega
+                </h2>
+                <div class="relative border-l-2 border-outline-variant ml-3 space-y-lg pb-sm">
+                    <!-- Event 1 -->
+                    <div class="relative pl-md">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-surface-container-high border-2 border-outline-variant"></div>
+                        <div class="flex items-center gap-sm mb-1">
+                            <span class="font-mono text-[10px] text-tertiary bg-surface-container px-2 py-0.5 rounded">Etapa 1</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-tertiary">Orquestrador</span>
+                        </div>
+                        <p class="text-xs text-secondary font-semibold">Configuração do escopo de backlog iniciada.</p>
+                    </div>
+                    <!-- Event 2 -->
+                    <div class="relative pl-md">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-surface-container-high border-2 border-outline-variant"></div>
+                        <div class="flex items-center gap-sm mb-1">
+                            <span class="font-mono text-[10px] text-tertiary bg-surface-container px-2 py-0.5 rounded">Etapa 3</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-tertiary">Automated CI</span>
+                        </div>
+                        <p class="text-xs text-secondary font-semibold">Bateria de testes unitários e de integração concluída com score de {{ currentProject.qaScore || 95 }}%.</p>
+                    </div>
+                    <!-- Event 3 -->
+                    <div class="relative pl-md">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-surface-container-high border-2 border-outline-variant"></div>
+                        <div class="flex items-center gap-sm mb-1">
+                            <span class="font-mono text-[10px] text-tertiary bg-surface-container px-2 py-0.5 rounded">Etapa 7</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-tertiary">Validação Humana</span>
+                        </div>
+                        <p class="text-xs text-secondary font-semibold">Revisão e homologação do desenvolvedor aprovada.</p>
+                        <p v-if="currentProject.approvedComments" class="text-[11px] text-tertiary italic mt-1 bg-surface p-xs rounded border border-outline-variant/30">
+                            "{{ currentProject.approvedComments }}"
+                        </p>
+                    </div>
+                    <!-- Event 4 -->
+                    <div class="relative pl-md">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-primary ring-4 ring-white"></div>
+                        <div class="flex items-center gap-sm mb-1">
+                            <span class="font-mono text-[10px] text-primary-dark bg-primary/20 px-2 py-0.5 rounded font-bold">Produção</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-primary-dark">Deploy</span>
+                        </div>
+                        <p class="text-xs text-primary-dark font-bold">Instâncias de contêineres ativas e tráfego liberado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side actions -->
+            <div class="col-span-1 md:col-span-5 flex flex-col gap-gutter">
+                <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+                    <h2 class="font-bold text-sm text-secondary mb-md">Atualização de Backlog</h2>
+                    <div class="p-md bg-surface border border-outline-variant rounded-lg flex flex-col gap-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono text-[10px] text-tertiary">PRJ-{{ currentProject.id || '9921' }}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary-dark text-[9px] font-bold uppercase">
+                                Implementado
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-xs text-secondary">{{ currentProject.title }}</h3>
+                        <p class="text-[11px] text-tertiary leading-relaxed mt-base">{{ currentProject.summary }}</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col gap-sm">
+                    <h2 class="font-bold text-sm text-secondary">Ações de Pós-Deploy</h2>
+                    <button @click="triggerMonitor" class="w-full bg-surface-container hover:bg-surface-container-high text-secondary border border-outline-variant/60 font-bold text-xs py-sm px-md rounded transition-colors flex items-center justify-center gap-xs">
+                        <span class="material-symbols-outlined text-[18px]">monitoring</span>
+                        Monitoramento de Produção
+                    </button>
+                    <div class="h-px w-full bg-outline-variant/30 my-xs"></div>
+                    <button @click="startNewProject" class="w-full bg-primary hover:bg-primary-dark text-secondary font-bold text-xs py-sm px-md rounded transition-colors flex items-center justify-center gap-xs shadow">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        Novo Projeto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const currentProject = ref(JSON.parse(localStorage.getItem('unipac_ai_studio_project') || '{}'));
+                const toastMessage = ref('');
+
+                const triggerMonitor = () => {
+                    toastMessage.value = 'Módulo de monitoramento instanciado com sucesso.';
+                    setTimeout(() => {
+                        toastMessage.value = '';
+                    }, 3000);
+                };
+
+                const startNewProject = () => {
+                    localStorage.removeItem('unipac_ai_studio_project');
+                    window.location.href = '../1._entrada_refined_brand/code.html';
+                };
+
+                return {
+                    currentProject, toastMessage,
+                    triggerMonitor, startNewProject
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

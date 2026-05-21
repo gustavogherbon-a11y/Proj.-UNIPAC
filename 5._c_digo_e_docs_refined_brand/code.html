@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Código & Docs - UNIPAC AI STUDIO</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Tailwind CSS CDN with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#2db998", // Unipac Green
+              "primary-dark": "#1fa383",
+              "primary-container": "#79f9d4",
+              "on-primary-container": "#004335",
+              "secondary": "#333333", // Industrial Charcoal
+              "tertiary": "#4b4d4f", // Steel Gray
+              "surface": "#f8f9fa", // Canvas background
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a44",
+              "outline": "#6c7a74",
+              "outline-variant": "#bbcac3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "warning": "#e6a100",
+              "warning-container": "#fff4d6",
+              "on-warning-container": "#805b00"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "sm": "0.125rem",
+              "md": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "base": "4px",
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "40px",
+              "gutter": "24px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "display": ["Hanken Grotesk", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      [v-cloak] { display: none; }
+      /* Custom scrollbar for file tree and editor */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #bbcac3;
+        border-radius: 3px;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans h-screen overflow-hidden antialiased">
+    <div id="app" class="flex h-full w-full" v-cloak>
+        <!-- SideNavBar -->
+        <nav class="bg-secondary text-white flex flex-col h-full w-72 shrink-0 z-40">
+            <div class="p-lg flex items-center justify-between border-b border-tertiary">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary fill" style="font-size: 32px;">rocket_launch</span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg leading-none tracking-wide text-white">UNIPAC</span>
+                        <span class="text-[10px] tracking-widest text-primary font-bold">AI STUDIO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-md px-sm space-y-sm custom-scrollbar">
+                <span class="px-sm text-[10px] uppercase font-bold text-outline-variant/60 tracking-wider">Estúdio</span>
+                <a v-for="tab in tabs" :key="tab.name" href="#" @click.prevent="activeTab = tab.name"
+                   :class="['flex items-center gap-sm px-sm py-sm rounded-md transition-colors font-semibold text-sm', 
+                           activeTab === tab.name ? 'bg-primary text-secondary' : 'text-outline-variant hover:bg-tertiary hover:text-white']">
+                    <span class="material-symbols-outlined text-[20px]" :class="{'fill': activeTab === tab.name}">{{ tab.icon }}</span>
+                    <span>{{ tab.name }}</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-surface h-full">
+            <!-- TopNavBar -->
+            <header class="bg-surface-container-lowest border-b border-outline-variant/50 shadow-sm flex justify-between items-center px-margin-desktop py-md w-full shrink-0">
+                <div class="flex items-center gap-md">
+                    <h2 class="font-display font-bold text-lg text-secondary uppercase tracking-wide">Workspace de Co-Criação</h2>
+                    <span class="text-xs text-outline bg-surface-container px-sm py-1 rounded-full font-mono">
+                        PROJETO ATIVO: {{ currentProject.title || 'Novo Projeto' }}
+                    </span>
+                </div>
+                <div class="flex items-center gap-md ml-auto">
+                    <button @click="saveAndNext" class="flex items-center gap-xs px-md py-sm bg-primary hover:bg-primary-dark text-secondary rounded font-bold text-xs shadow transition-colors">
+                        Avançar para Relatório QA
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stepper Wizard Header -->
+            <div class="bg-surface-container-lowest border-b border-outline-variant/30 py-sm px-margin-desktop w-full shrink-0 select-none">
+                <div class="flex justify-between items-center max-w-[1400px] mx-auto relative">
+                    <div class="absolute top-[18px] left-[5%] w-[90%] h-[3px] bg-surface-container-high z-0"></div>
+                    <div class="absolute top-[18px] left-[5%] h-[3px] bg-primary z-0 transition-all duration-500 w-[57.1%]"></div>
+
+                    <button v-for="step in steps" :key="step.number" @click="jumpToStep(step.number)"
+                            class="flex flex-col items-center gap-xs z-10 focus:outline-none group">
+                        <div :class="['w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 font-mono font-bold text-xs',
+                                     activeStep === step.number ? 'bg-secondary text-primary border-primary ring-4 ring-primary/20 scale-110' :
+                                     activeStep > step.number ? 'bg-primary text-secondary border-primary' : 'bg-surface-container-lowest text-tertiary border-outline-variant group-hover:border-tertiary']">
+                            <span class="material-symbols-outlined text-[16px] fill" v-if="activeStep > step.number">check</span>
+                            <span v-else>{{ step.number }}</span>
+                        </div>
+                        <span :class="['text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 hidden sm:inline-block',
+                                     activeStep === step.number ? 'text-secondary font-extrabold' :
+                                     activeStep > step.number ? 'text-primary-dark' : 'text-tertiary group-hover:text-secondary']">
+                            {{ step.label }}
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area (Scrollable IDE Workspace) -->
+            <div class="flex-1 flex overflow-hidden">
+                <!-- File Tree Sidebar -->
+                <aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col shrink-0">
+                    <div class="p-sm border-b border-outline-variant flex items-center justify-between bg-surface-container">
+                        <span class="font-bold text-[10px] text-on-surface-variant uppercase tracking-wider">Explorer</span>
+                        <div class="flex gap-1 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-[16px] cursor-pointer">note_add</span>
+                            <span class="material-symbols-outlined text-[16px] cursor-pointer">create_new_folder</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-y-auto p-xs font-mono text-xs text-on-surface-variant custom-scrollbar select-none">
+                        <!-- Project Root -->
+                        <div class="flex items-center gap-xs p-1 hover:bg-surface-variant rounded cursor-pointer text-on-surface font-semibold">
+                            <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+                            <span class="material-symbols-outlined text-[18px] text-primary fill">folder</span>
+                            <span>{{ rootFolderName }}</span>
+                        </div>
+                        <!-- File list -->
+                        <div class="pl-4 space-y-1">
+                            <div @click="selectFile('code')" 
+                                 :class="['flex items-center gap-xs p-1 rounded cursor-pointer transition-colors', 
+                                         activeFile === 'code' ? 'bg-primary/20 text-primary-dark font-semibold' : 'hover:bg-surface-variant']">
+                                <span class="material-symbols-outlined text-[18px] text-primary">code</span>
+                                <span>{{ codeFileName }}</span>
+                            </div>
+                            <div @click="selectFile('readme')" 
+                                 :class="['flex items-center gap-xs p-1 rounded cursor-pointer transition-colors', 
+                                         activeFile === 'readme' ? 'bg-primary/20 text-primary-dark font-semibold' : 'hover:bg-surface-variant']">
+                                <span class="material-symbols-outlined text-[18px] text-secondary">description</span>
+                                <span>README.md</span>
+                            </div>
+                            <div @click="selectFile('tests')" 
+                                 :class="['flex items-center gap-xs p-1 rounded cursor-pointer transition-colors', 
+                                         activeFile === 'tests' ? 'bg-primary/20 text-primary-dark font-semibold' : 'hover:bg-surface-variant']">
+                                <span class="material-symbols-outlined text-[18px] text-tertiary">science</span>
+                                <span>tests.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Editor Workspace -->
+                <main class="flex-1 flex flex-col bg-surface-container-lowest min-w-0 relative">
+                    <!-- Tab strip -->
+                    <div class="flex border-b border-outline-variant bg-surface-container-low px-sm pt-2 overflow-x-auto no-scrollbar">
+                        <button @click="selectFile('code')" 
+                                :class="['px-md py-2 border-b-2 text-xs font-bold flex items-center gap-2 transition-colors', 
+                                        activeFile === 'code' ? 'border-primary text-primary-dark' : 'border-transparent text-tertiary hover:text-secondary']">
+                            <span class="material-symbols-outlined text-[18px]">code</span>
+                            Código
+                        </button>
+                        <button @click="selectFile('readme')" 
+                                :class="['px-md py-2 border-b-2 text-xs font-bold flex items-center gap-2 transition-colors', 
+                                        activeFile === 'readme' ? 'border-primary text-primary-dark' : 'border-transparent text-tertiary hover:text-secondary']">
+                            <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                            Documentação
+                        </button>
+                        <button @click="selectFile('tests')" 
+                                :class="['px-md py-2 border-b-2 text-xs font-bold flex items-center gap-2 transition-colors', 
+                                        activeFile === 'tests' ? 'border-primary text-primary-dark' : 'border-transparent text-tertiary hover:text-secondary']">
+                            <span class="material-symbols-outlined text-[18px]">science</span>
+                            Testes
+                        </button>
+                    </div>
+
+                    <!-- Editor Header info -->
+                    <div class="flex justify-between items-center px-md py-2 bg-surface border-b border-outline-variant/60 text-xs">
+                        <span class="text-tertiary font-mono">{{ rootFolderName }}/{{ activeFileName }}</span>
+                        <div class="flex items-center gap-sm">
+                            <div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded text-[10px] text-tertiary font-mono">
+                                <span class="material-symbols-outlined text-[14px]">format_list_numbered</span>
+                                <span>{{ lineCount }} linhas</span>
+                            </div>
+                            <div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold border border-primary-fixed-dim">
+                                <span class="material-symbols-outlined text-[14px] fill text-primary">verified_user</span>
+                                <span>Conformidade Unipac</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editor Body -->
+                    <div class="flex-1 flex overflow-hidden bg-[#fafafa]">
+                        <!-- Line Numbers -->
+                        <div aria-hidden="true" class="w-12 bg-surface-container-low border-r border-outline-variant flex flex-col items-end py-4 pr-2 font-mono text-[11px] text-outline select-none overflow-y-auto no-scrollbar">
+                            <div v-for="n in lineCount" :key="n">{{ n }}</div>
+                        </div>
+                        <!-- File Content Editor -->
+                        <textarea v-model="fileContents" 
+                                  class="flex-1 p-4 overflow-auto font-mono text-xs text-on-surface bg-[#fafafa] border-none focus:ring-0 focus:outline-none resize-none leading-relaxed select-text custom-scrollbar"></textarea>
+                    </div>
+
+                    <!-- IDE Status Bar -->
+                    <div class="h-6 bg-surface-container border-t border-outline-variant flex items-center justify-between px-md font-mono text-[10px] text-on-surface-variant">
+                        <div class="flex items-center gap-md">
+                            <span>JavaScript / Node.js</span>
+                            <span>UTF-8</span>
+                            <span>LF</span>
+                        </div>
+                        <div class="flex items-center gap-xs">
+                            <span class="material-symbols-outlined text-[14px] text-primary fill">check_circle</span>
+                            <span>Pipeline Checks Passed</span>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, watch } = Vue;
+
+        createApp({
+            setup() {
+                const activeStep = ref(5);
+                const activeTab = ref('Painel');
+                const tabs = [
+                    { name: 'Painel', icon: 'dashboard' },
+                    { name: 'Backlog', icon: 'assignment' },
+                    { name: 'Agentes', icon: 'smart_toy' },
+                    { name: 'Deploy', icon: 'rocket_launch' },
+                    { name: 'Configurações', icon: 'settings' }
+                ];
+
+                const steps = [
+                    { number: 1, label: 'Entrada' },
+                    { number: 2, label: 'Confirmação' },
+                    { number: 3, label: 'Processamento' },
+                    { number: 4, label: 'Especificação' },
+                    { number: 5, label: 'Código & Docs' },
+                    { number: 6, label: 'Relatório QA' },
+                    { number: 7, label: 'Validação Humana' },
+                    { number: 8, label: 'Entrega' }
+                ];
+
+                const currentProject = ref(JSON.parse(localStorage.getItem('unipac_ai_studio_project') || '{}'));
+                const activeFile = ref('code');
+
+                // File contents mapper based on project type
+                const rootFolderName = computed(() => {
+                    return currentProject.value.title ? currentProject.value.title.toLowerCase().replace(/ /g, '-') : 'project-root';
+                });
+
+                const codeFileName = computed(() => {
+                    return currentProject.value.title && currentProject.value.title.includes('Faturamento') ? 'billing.js' : 'gateway.js';
+                });
+
+                const activeFileName = computed(() => {
+                    if (activeFile.value === 'code') return codeFileName.value;
+                    if (activeFile.value === 'readme') return 'README.md';
+                    return 'tests.js';
+                });
+
+                // Get initial state
+                const getContents = (fileType) => {
+                    const projectCode = currentProject.value.codeFiles || {};
+                    if (fileType === 'code') return projectCode.code || '// no code generated';
+                    if (fileType === 'readme') return projectCode.readme || '# Project documentation';
+                    return projectCode.tests || '// unit test cases';
+                };
+
+                const fileContents = ref(getContents(activeFile.value));
+
+                watch(activeFile, (newVal) => {
+                    fileContents.value = getContents(newVal);
+                });
+
+                const lineCount = computed(() => {
+                    return fileContents.value.split('\n').length;
+                });
+
+                const selectFile = (fileType) => {
+                    activeFile.value = fileType;
+                };
+
+                const saveAndNext = () => {
+                    // Save modified editor contents back to local storage
+                    const projectCode = currentProject.value.codeFiles || {};
+                    projectCode[activeFile.value] = fileContents.value;
+                    currentProject.value.codeFiles = projectCode;
+                    localStorage.setItem('unipac_ai_studio_project', JSON.stringify(currentProject.value));
+
+                    window.location.href = '../6._relat_rio_qa_refined_brand/code.html';
+                };
+
+                const jumpToStep = (stepNumber) => {
+                    let url = '';
+                    switch (stepNumber) {
+                        case 1: url = '../1._entrada_refined_brand/code.html'; break;
+                        case 2: url = '../2._confirma_o_refined_brand/code.html'; break;
+                        case 3: url = '../3._processamento_refined_brand/code.html'; break;
+                        case 4: url = '../4._especifica_o_refined_brand/code.html'; break;
+                        case 5: url = '../5._c_digo_e_docs_refined_brand/code.html'; break;
+                        case 6: url = '../6._relat_rio_qa_refined_brand/code.html'; break;
+                        case 7:
+                            if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                                url = '../7._valida_o_humana_refined_brand_1/code.html';
+                            } else {
+                                url = '../7._valida_o_humana_refined_brand_2/code.html';
+                            }
+                            break;
+                        case 8: url = '../8._entrega_refined_brand/code.html'; break;
+                    }
+                    if (url) window.location.href = url;
+                };
+
+                return {
+                    activeStep, activeTab, tabs, steps,
+                    currentProject, activeFile, fileContents, lineCount, rootFolderName, codeFileName, activeFileName,
+                    selectFile, saveAndNext, jumpToStep
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

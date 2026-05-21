@@ -1,0 +1,17 @@
+PRD — Protótipo Visual
+UNIPAC AI STUDIO
+
+1. Nome: UNIPAC AI STUDIO
+2. Síntese: Plataforma multi-agentes de IA para acelerar desenvolvimento na Unipac.
+3. Fluxo de 8 Telas:
+- Tela 1: Entrada/Chat (Home)
+- Tela 2: Confirmação de Requisitos
+- Tela 3: Processamento (Agentes em ação)
+- Tela 4: Especificação Técnica Gerada
+- Tela 5: Código e Documentação
+- Tela 6: Relatório de QA Automático
+- Tela 7: Human-in-the-Loop (Validação Humana)
+- Tela 8: Entrega/Deploy
+
+Identidade: Unipac Corporate.
+Foco: Produtividade, conformidade e segurança.

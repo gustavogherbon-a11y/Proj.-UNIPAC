@@ -1,0 +1,8 @@
+{
+  "name": "unipac-ai-studio-3.-processamento-refined-brand",
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./style.css",
+    "watch:css": "tailwindcss -i ./input.css -o ./style.css --watch"
+  }
+}

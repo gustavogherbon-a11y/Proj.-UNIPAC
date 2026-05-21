@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Relatório de Validação QA - UNIPAC AI STUDIO</title>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Tailwind CSS CDN with Forms & Container Queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#2db998", // Unipac Green
+              "primary-dark": "#1fa383",
+              "primary-container": "#79f9d4",
+              "on-primary-container": "#004335",
+              "secondary": "#333333", // Industrial Charcoal
+              "tertiary": "#4b4d4f", // Steel Gray
+              "surface": "#f8f9fa", // Canvas background
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a44",
+              "outline": "#6c7a74",
+              "outline-variant": "#bbcac3",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "warning": "#e6a100",
+              "warning-container": "#fff4d6",
+              "on-warning-container": "#805b00"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "sm": "0.125rem",
+              "md": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "base": "4px",
+              "xs": "4px",
+              "sm": "8px",
+              "md": "16px",
+              "lg": "24px",
+              "xl": "40px",
+              "gutter": "24px",
+              "margin-mobile": "16px",
+              "margin-desktop": "64px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "display": ["Hanken Grotesk", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      [v-cloak] { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans h-screen overflow-hidden antialiased">
+    <div id="app" class="flex h-full w-full" v-cloak>
+        <!-- SideNavBar -->
+        <nav class="bg-secondary text-white flex flex-col h-full w-72 shrink-0 z-40">
+            <div class="p-lg flex items-center justify-between border-b border-tertiary">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary fill" style="font-size: 32px;">rocket_launch</span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg leading-none tracking-wide text-white">UNIPAC</span>
+                        <span class="text-[10px] tracking-widest text-primary font-bold">AI STUDIO</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-md px-sm space-y-sm custom-scrollbar">
+                <span class="px-sm text-[10px] uppercase font-bold text-outline-variant/60 tracking-wider">Estúdio</span>
+                <a v-for="tab in tabs" :key="tab.name" href="#" @click.prevent="activeTab = tab.name"
+                   :class="['flex items-center gap-sm px-sm py-sm rounded-md transition-colors font-semibold text-sm', 
+                           activeTab === tab.name ? 'bg-primary text-secondary' : 'text-outline-variant hover:bg-tertiary hover:text-white']">
+                    <span class="material-symbols-outlined text-[20px]" :class="{'fill': activeTab === tab.name}">{{ tab.icon }}</span>
+                    <span>{{ tab.name }}</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-surface h-full">
+            <!-- TopNavBar -->
+            <header class="bg-surface-container-lowest border-b border-outline-variant/50 shadow-sm flex justify-between items-center px-margin-desktop py-md w-full shrink-0">
+                <div class="flex items-center gap-md">
+                    <h2 class="font-display font-bold text-lg text-secondary uppercase tracking-wide">Relatório de Validação QA</h2>
+                    <span class="text-xs text-outline bg-surface-container px-sm py-1 rounded-full font-mono">
+                        PROJETO ATIVO: {{ currentProject.title || 'Novo Projeto' }}
+                    </span>
+                </div>
+                <div class="flex items-center gap-md ml-auto">
+                    <button @click="saveAndNext" class="flex items-center gap-xs px-md py-sm bg-primary hover:bg-primary-dark text-secondary rounded font-bold text-xs shadow transition-colors">
+                        Enviar para Validação Humana
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stepper Wizard Header -->
+            <div class="bg-surface-container-lowest border-b border-outline-variant/30 py-sm px-margin-desktop w-full shrink-0 select-none">
+                <div class="flex justify-between items-center max-w-[1400px] mx-auto relative">
+                    <div class="absolute top-[18px] left-[5%] w-[90%] h-[3px] bg-surface-container-high z-0"></div>
+                    <div class="absolute top-[18px] left-[5%] h-[3px] bg-primary z-0 transition-all duration-500 w-[71.4%]"></div>
+
+                    <button v-for="step in steps" :key="step.number" @click="jumpToStep(step.number)"
+                            class="flex flex-col items-center gap-xs z-10 focus:outline-none group">
+                        <div :class="['w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-300 font-mono font-bold text-xs',
+                                     activeStep === step.number ? 'bg-secondary text-primary border-primary ring-4 ring-primary/20 scale-110' :
+                                     activeStep > step.number ? 'bg-primary text-secondary border-primary' : 'bg-surface-container-lowest text-tertiary border-outline-variant group-hover:border-tertiary']">
+                            <span class="material-symbols-outlined text-[16px] fill" v-if="activeStep > step.number">check</span>
+                            <span v-else>{{ step.number }}</span>
+                        </div>
+                        <span :class="['text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 hidden sm:inline-block',
+                                     activeStep === step.number ? 'text-secondary font-extrabold' :
+                                     activeStep > step.number ? 'text-primary-dark' : 'text-tertiary group-hover:text-secondary']">
+                            {{ step.label }}
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area (Scrollable Workspace) -->
+            <div class="flex-1 overflow-y-auto p-gutter md:p-xl flex justify-center items-start">
+                <div class="w-full max-w-6xl h-full flex flex-col justify-between">
+                    <div class="space-y-lg">
+                        <!-- Top Bento Grid: Score & Status -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                            <!-- Score Card -->
+                            <div class="bg-white border border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center relative overflow-hidden shadow-sm text-secondary">
+                                <h2 class="font-bold text-xs uppercase tracking-wider text-tertiary mb-sm">Score de Qualidade</h2>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="font-display text-[64px] leading-none font-extrabold text-primary-dark">{{ currentProject.qaScore || 95 }}</span>
+                                    <span class="text-tertiary font-bold">/100</span>
+                                </div>
+                                <p class="text-[11px] text-tertiary mt-sm text-center">Classificação: Excelente. Apto para progressão condicional.</p>
+                            </div>
+
+                            <!-- Main Status Badge -->
+                            <div class="md:col-span-2 bg-white border border-outline-variant rounded-xl p-lg flex flex-col md:flex-row items-center gap-lg shadow-sm text-secondary">
+                                <div class="flex-shrink-0 w-28 h-28 rounded-full flex items-center justify-center relative shadow-sm border-4 border-surface bg-primary/20 text-primary-dark">
+                                    <span class="material-symbols-outlined fill text-[56px]">verified</span>
+                                </div>
+                                <div class="flex-1 text-center md:text-left">
+                                    <h2 class="font-bold text-xs uppercase tracking-wider text-tertiary mb-2">Status Geral</h2>
+                                    <h3 class="font-display text-[32px] leading-tight font-extrabold text-primary-dark mb-2">APROVADO</h3>
+                                    <p class="text-xs text-tertiary leading-relaxed">
+                                        O pipeline de QA automatizado passou em todos os testes críticos e de cobertura mínima. Aprovado para revisão humana na próxima etapa.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Checklist Grid -->
+                        <div>
+                            <h3 class="font-bold text-sm text-secondary mb-sm">Detalhamento da Validação</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                                <!-- Segurança -->
+                                <div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm flex gap-md items-start hover:shadow transition-shadow text-secondary">
+                                    <div class="w-10 h-10 rounded-full bg-primary/20 text-primary-dark flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined fill">shield</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4 class="font-bold text-sm text-secondary">Segurança</h4>
+                                            <span class="text-[9px] font-bold bg-surface-container px-2 py-0.5 rounded text-tertiary uppercase">Peso: Alto</span>
+                                        </div>
+                                        <p class="text-xs text-tertiary mb-sm">Nenhuma vulnerabilidade crítica encontrada nos pacotes ou nas respostas do modelo base.</p>
+                                        <div class="flex items-center gap-xs text-[11px] font-bold text-primary-dark">
+                                            <span class="material-symbols-outlined fill text-[16px]">check_circle</span>
+                                            <span>SAST/DAST Pass</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Performance -->
+                                <div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm flex gap-md items-start hover:shadow transition-shadow text-secondary">
+                                    <div class="w-10 h-10 rounded-full bg-primary/20 text-primary-dark flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined fill">speed</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4 class="font-bold text-sm text-secondary">Performance</h4>
+                                            <span class="text-[9px] font-bold bg-surface-container px-2 py-0.5 rounded text-tertiary uppercase">Peso: Médio</span>
+                                        </div>
+                                        <p class="text-xs text-tertiary mb-sm">Tempo de resposta e complexidade algorítmica de processamento dentro do SLA de 200ms.</p>
+                                        <div class="flex flex-col gap-1">
+                                            <div class="flex items-center justify-between text-[11px] font-mono">
+                                                <span class="text-tertiary">p95 Latência:</span>
+                                                <span class="text-secondary font-bold">148ms</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Boas Práticas -->
+                                <div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm flex gap-md items-start hover:shadow transition-shadow text-secondary">
+                                    <div class="w-10 h-10 rounded-full bg-warning/20 text-warning flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined fill">integration_instructions</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4 class="font-bold text-sm text-secondary">Boas Práticas</h4>
+                                            <span class="text-[9px] font-bold bg-surface-container px-2 py-0.5 rounded text-tertiary uppercase">Peso: Baixo</span>
+                                        </div>
+                                        <p class="text-xs text-tertiary mb-sm">Linting apontou avisos menores de formatação, sem impacto funcional.</p>
+                                        <div class="flex items-center gap-xs text-[11px] text-warning font-bold">
+                                            <span class="material-symbols-outlined fill text-[16px]">warning</span>
+                                            <span>Linting Warnings (2)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Compliance Unipac -->
+                                <div class="bg-white border border-outline-variant rounded-lg p-md shadow-sm flex gap-md items-start hover:shadow transition-shadow text-secondary">
+                                    <div class="w-10 h-10 rounded-full bg-primary/20 text-primary-dark flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined fill">policy</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <h4 class="font-bold text-sm text-secondary">Compliance Unipac</h4>
+                                            <span class="text-[9px] font-bold bg-surface-container px-2 py-0.5 rounded text-tertiary uppercase">Peso: Crítico</span>
+                                        </div>
+                                        <p class="text-xs text-tertiary mb-sm">Aderente às diretrizes de governança da Unipac, logs mascarados e sem dados sensíveis expostos.</p>
+                                        <div class="flex items-center gap-xs text-[11px] text-primary-dark font-bold">
+                                            <span class="material-symbols-outlined fill text-[16px]">check_circle</span>
+                                            <span>Governança Validada</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Execução de testes do escopo -->
+                        <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm text-secondary">
+                            <h3 class="font-bold text-sm text-secondary mb-md">Testes de Cobertura do Escopo</h3>
+                            <div class="space-y-sm">
+                                <div v-for="(item, index) in currentProject.scope" :key="index" class="flex items-center justify-between p-sm bg-surface rounded border border-outline-variant/40">
+                                    <span class="text-xs font-semibold text-secondary">RF-0{{ index + 1 }}: {{ item }}</span>
+                                    <span class="flex items-center gap-xs text-xs text-primary-dark font-bold font-mono">
+                                        <span class="material-symbols-outlined text-[16px] fill">check_circle</span>
+                                        100% PASSOU
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Code/Log Snapshot Preview -->
+                        <div class="bg-secondary text-white rounded-lg p-md border border-tertiary shadow-inner">
+                            <div class="flex items-center justify-between mb-sm pb-xs border-b border-tertiary font-mono text-[10px]">
+                                <span class="uppercase tracking-wider">Última Execução de Teste (Logs do Console)</span>
+                                <span class="material-symbols-outlined" style="font-size: 16px;">terminal</span>
+                            </div>
+                            <pre class="font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed">
+[INFO] Iniciando pipeline de QA automatizado...
+[INFO] Módulo Segurança: Validando vulnerabilidades de bibliotecas... PASS.
+[INFO] Módulo Requisitos: Executando 14 testes unitários... PASS.
+[WARN] Módulo Estilo: 2 variáveis CSS declaradas sem uso.
+[INFO] Cobertura final de código: 96.8%.
+[INFO] Relatório final exportado com score {{ currentProject.qaScore || 95 }}/100.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const activeStep = ref(6);
+                const activeTab = ref('Deploy');
+                const tabs = [
+                    { name: 'Painel', icon: 'dashboard' },
+                    { name: 'Backlog', icon: 'assignment' },
+                    { name: 'Agentes', icon: 'smart_toy' },
+                    { name: 'Deploy', icon: 'rocket_launch' },
+                    { name: 'Configurações', icon: 'settings' }
+                ];
+
+                const steps = [
+                    { number: 1, label: 'Entrada' },
+                    { number: 2, label: 'Confirmação' },
+                    { number: 3, label: 'Processamento' },
+                    { number: 4, label: 'Especificação' },
+                    { number: 5, label: 'Código & Docs' },
+                    { number: 6, label: 'Relatório QA' },
+                    { number: 7, label: 'Validação Humana' },
+                    { number: 8, label: 'Entrega' }
+                ];
+
+                const currentProject = ref(JSON.parse(localStorage.getItem('unipac_ai_studio_project') || '{}'));
+
+                const saveAndNext = () => {
+                    if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                        window.location.href = '../7._valida_o_humana_refined_brand_1/code.html';
+                    } else {
+                        window.location.href = '../7._valida_o_humana_refined_brand_2/code.html';
+                    }
+                };
+
+                const jumpToStep = (stepNumber) => {
+                    let url = '';
+                    switch (stepNumber) {
+                        case 1: url = '../1._entrada_refined_brand/code.html'; break;
+                        case 2: url = '../2._confirma_o_refined_brand/code.html'; break;
+                        case 3: url = '../3._processamento_refined_brand/code.html'; break;
+                        case 4: url = '../4._especifica_o_refined_brand/code.html'; break;
+                        case 5: url = '../5._c_digo_e_docs_refined_brand/code.html'; break;
+                        case 6: url = '../6._relat_rio_qa_refined_brand/code.html'; break;
+                        case 7:
+                            if (currentProject.value.title && currentProject.value.title.includes('Faturamento')) {
+                                url = '../7._valida_o_humana_refined_brand_1/code.html';
+                            } else {
+                                url = '../7._valida_o_humana_refined_brand_2/code.html';
+                            }
+                            break;
+                        case 8: url = '../8._entrega_refined_brand/code.html'; break;
+                    }
+                    if (url) window.location.href = url;
+                };
+
+                return {
+                    activeStep, activeTab, tabs, steps,
+                    currentProject, saveAndNext, jumpToStep
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
